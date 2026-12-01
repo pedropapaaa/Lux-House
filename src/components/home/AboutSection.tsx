@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 const details = [
   { Icon: Headphones, label: 'Atração principal', value: 'DJ Guhmix' },
   { Icon: Music, label: 'Experiência', value: 'Ao vivo' },
-  { Icon: MapPin, label: 'Cidade', value: 'Valinhos' },
+  { Icon: MapPin, label: 'Cidade', value: ' Av. Celestino José dos Santos, 25, Valinhos' },
   { Icon: Calendar, label: 'Data', value: '04.12' },
 ];
 
