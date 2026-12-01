@@ -256,7 +256,7 @@ export default function PurchaseModal({ open, onClose }: PurchaseModalProps) {
 
             {selectedLot && selectedLot.guests_per_unit === 1 && Number(selectedLot.price) === 59 && (
               <div className="mt-6 grid gap-3 sm:grid-cols-3" aria-label="Modalidade de ingresso">
-                {[{ n: 1, label: 'Individual', price: 59, badge: '' }, { n: 2, label: 'Combo Duplo', price: 110, badge: 'ECONOMIZE R$ 8' }, { n: 3, label: 'Combo Triplo', price: 159, badge: 'MELHOR OFERTA · R$ 18' }].map((option) => (
+                {[{ n: 1, label: 'Individual', price: 59, badge: '' }, { n: 2, label: 'Combo Duplo', price: 115, badge: 'ECONOMIZE R$ 8' }, { n: 3, label: 'Combo Triplo', price: 165, badge: 'MELHOR OFERTA · R$ 18' }].map((option) => (
                   <button key={option.n} type="button" disabled={selectedLot.total_quantity - selectedLot.sold_quantity < option.n} onClick={() => setQuantity(option.n)} className={`rounded-xl border p-4 text-left transition disabled:opacity-40 ${quantity === option.n ? 'border-neutral-950 bg-neutral-950 text-white' : 'border-neutral-200 bg-white text-neutral-950'}`}>
                     <span className={`block text-[10px] font-semibold ${quantity === option.n ? 'text-emerald-300' : 'text-emerald-700'}`}>{option.badge || '1 INGRESSO'}</span>
                     <span className="mt-2 block font-semibold">{option.label}</span>
