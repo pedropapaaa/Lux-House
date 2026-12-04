@@ -1,12 +1,22 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Camera, Search, CheckCircle2, AlertCircle, RefreshCw, Ticket, Sparkles } from 'lucide-react';
+import { ArrowLeft, Camera, Search, CheckCircle2, AlertCircle, RefreshCw, Ticket, Sparkles, Users, UserCheck, Clock, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Spinner } from '../components/ui/Spinner';
 import QRScanner from '../components/checkin/QRScannerLite';
 
 type CheckinState = 'idle' | 'scanning' | 'found' | 'success' | 'already_used' | 'not_found' | 'error';
+
+interface TicketRow {
+  code: string;
+  buyer_name: string;
+  buyer_email: string;
+  lot_name: string;
+  is_used: boolean;
+  used_at: string | null;
+  holder_name: string | null;
+}
 
 function extractCode(raw: string): string {
   try {
@@ -27,6 +37,11 @@ export default function CheckinLite() {
   const [state, setState] = useState<CheckinState>('idle');
   const [lookupLoading, setLookupLoading] = useState(false);
   const [showScanner, setShowScanner] = useState(false);
+  const [list, setList] = useState<TicketRow[]>([]);
+  const [listLoading, setListLoading] = useState(true);
+  const [guestSearch, setGuestSearch] = useState('');
+  const [sessionCount, setSessionCount] = useState(0);
+  const [busyCode, setBusyCode] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -72,6 +87,38 @@ export default function CheckinLite() {
     setState(data.is_used ? 'already_used' : 'found');
   }, []);
 
+  const loadList = useCallback(async () => {
+    setListLoading(true);
+    const { data, error } = await supabase
+      .from('tickets')
+      .select('code, buyer_name, buyer_email, lot_name, is_used, used_at, holder_name')
+      .order('created_at', { ascending: false });
+    if (!error && data) setList(data);
+    setListLoading(false);
+  }, []);
+
+  useEffect(() => {
+    if (isAdmin) void loadList();
+  }, [isAdmin, loadList]);
+
+  const totalTickets = list.length;
+  const usedTickets = list.filter((t) => t.is_used).length;
+  const remainingTickets = totalTickets - usedTickets;
+  const entryRate = totalTickets > 0 ? Math.round((usedTickets / totalTickets) * 100) : 0;
+
+  const filteredGuests = useMemo(() => {
+    const q = guestSearch.trim().toLowerCase();
+    if (!q) return [];
+    return list
+      .filter((t) =>
+        t.buyer_name?.toLowerCase().includes(q) ||
+        t.buyer_email?.toLowerCase().includes(q) ||
+        t.code.toLowerCase().includes(q) ||
+        t.holder_name?.toLowerCase().includes(q)
+      )
+      .slice(0, 10);
+  }, [list, guestSearch]);
+
   const confirmCheckin = useCallback(async () => {
     if (!ticket) return;
     setState('scanning');
@@ -87,6 +134,8 @@ export default function CheckinLite() {
       setState('already_used');
     } else {
       setState('success');
+      setList((prev) => prev.map((t) => (t.code === ticket.code ? { ...t, is_used: true, used_at: new Date().toISOString() } : t)));
+      setSessionCount((c) => c + 1);
     }
   }, [ticket]);
 
@@ -132,20 +181,70 @@ export default function CheckinLite() {
             <ArrowLeft size={18} />
           </motion.button>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-              <Ticket size={18} className="text-white" />
-            </div>
-            <div>
-              <div className="text-lg font-semibold text-gradient-primary">Check-in</div>
-              <div className="text-[9px] text-white/25 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles size={8} className="text-purple-400" /> Lux House
+            <div className="flex-1 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                <Ticket size={18} className="text-white" />
+              </div>
+              <div>
+                <div className="text-lg font-semibold text-gradient-primary">Check-in</div>
+                <div className="text-[9px] text-white/25 uppercase tracking-wider flex items-center gap-1.5">
+                  <Sparkles size={8} className="text-purple-400" /> Lux House
+                </div>
               </div>
             </div>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => void loadList()}
+              className="p-2.5 rounded-xl text-white/40 hover:text-white/80 hover:bg-white/5 transition-colors"
+              aria-label="Atualizar contagens"
+              title="Atualizar contagens"
+            >
+              <RefreshCw size={16} className={listLoading ? 'animate-spin' : ''} />
+            </motion.button>
           </div>
         </div>
       </header>
 
       <main className="max-w-lg mx-auto px-4 py-8 space-y-6">
+        {/* Counters */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="grid grid-cols-4 gap-2"
+        >
+          <div className="rounded-xl border border-white/10 bg-dark-800/60 p-3 text-center">
+            <div className="font-playfair text-xl text-white/90">{totalTickets}</div>
+            <div className="text-[9px] text-white/30 uppercase tracking-wider mt-0.5 flex items-center justify-center gap-1"><Users size={8} /> Total</div>
+          </div>
+          <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-center">
+            <div className="font-playfair text-xl text-emerald-400">{usedTickets}</div>
+            <div className="text-[9px] text-emerald-400/50 uppercase tracking-wider mt-0.5 flex items-center justify-center gap-1"><UserCheck size={8} /> Entraram</div>
+          </div>
+          <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-center">
+            <div className="font-playfair text-xl text-amber-400">{remainingTickets}</div>
+            <div className="text-[9px] text-amber-400/50 uppercase tracking-wider mt-0.5 flex items-center justify-center gap-1"><Clock size={8} /> Faltam</div>
+          </div>
+          <div className="rounded-xl border border-purple-500/20 bg-purple-500/5 p-3 text-center">
+            <div className="font-playfair text-xl text-purple-400">{entryRate}%</div>
+            <div className="text-[9px] text-purple-400/50 uppercase tracking-wider mt-0.5">Entrada</div>
+          </div>
+        </motion.div>
+
+        {/* Session counter */}
+        <AnimatePresence>
+          {sessionCount > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center gap-3 px-4 py-3 rounded-xl bg-purple-500/10 border border-purple-500/20"
+            >
+              <CheckCircle2 size={16} className="text-purple-400 shrink-0" />
+              <span className="text-xs text-white/60">Você registrou <span className="font-semibold text-purple-400">{sessionCount}</span> entrada{sessionCount > 1 ? 's' : ''} nesta sessão de check-in.</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
         {/* Loading state */}
         <AnimatePresence mode="wait">
           {state === 'scanning' && !ticket && (
@@ -301,6 +400,53 @@ export default function CheckinLite() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-5"
           >
+            {/* Guest search */}
+            <div className="rounded-2xl border border-white/10 bg-dark-800/40 p-4">
+              <div className="relative">
+                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/25" />
+                <input
+                  value={guestSearch}
+                  onChange={(e) => setGuestSearch(e.target.value)}
+                  placeholder="Buscar convidado por nome, e-mail ou código..."
+                  className="w-full pl-10 pr-10 py-3 text-sm bg-dark-800 border border-white/10 rounded-xl text-white placeholder-white/25 outline-none focus:border-purple-500/40 transition-colors"
+                />
+                {guestSearch && (
+                  <button onClick={() => setGuestSearch('')} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/25 hover:text-white/60">
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+              {guestSearch.trim() && (
+                <div className="mt-3 space-y-2 max-h-72 overflow-y-auto">
+                  {listLoading ? (
+                    <div className="flex justify-center py-6"><Spinner size={24} /></div>
+                  ) : filteredGuests.length === 0 ? (
+                    <p className="text-xs text-white/30 text-center py-4">Nenhum convidado encontrado.</p>
+                  ) : (
+                    filteredGuests.map((g) => (
+                      <div key={g.code} className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border ${g.is_used ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-white/5 bg-dark-800/60'}`}>
+                        <div className="min-w-0">
+                          <div className="text-sm text-white/80 truncate">{g.holder_name || g.buyer_name}</div>
+                          <div className="text-[10px] text-white/30 font-mono">{g.code} · {g.lot_name}</div>
+                        </div>
+                        {g.is_used ? (
+                          <span className="shrink-0 px-3 py-2 text-[11px] text-emerald-400/80 flex items-center gap-1"><CheckCircle2 size={12} /> Entrou</span>
+                        ) : (
+                          <button
+                            onClick={() => void quickCheckin(g)}
+                            disabled={busyCode === g.code}
+                            className="shrink-0 px-3 py-2 text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 rounded-lg hover:bg-emerald-500/25 disabled:opacity-50 transition-colors"
+                          >
+                            {busyCode === g.code ? '...' : 'Check-in'}
+                          </button>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+
             {/* Camera Button */}
             {!showScanner && (
               <motion.button
