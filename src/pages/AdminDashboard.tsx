@@ -6,7 +6,7 @@ import {
   TicketIcon, Clock, DollarSign,
   Search, Download, RefreshCw, X, ChevronDown,
   ScanLine, ArrowRight, ChevronLeft, ChevronRight,
-  Settings, Edit3, AlertCircle, Check, Plus,
+  Settings, Edit3, AlertCircle, Check, Plus, Gift,
   TrendingUp, Users, CreditCard, BarChart3,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -142,6 +142,82 @@ export default function AdminDashboard() {
   const [newLotPrice, setNewLotPrice] = useState('');
   const [newLotQuantity, setNewLotQuantity] = useState('');
   const [newLotError, setNewLotError] = useState('');
+  const [createTicketsOpen, setCreateTicketsOpen] = useState(false);
+  const [ticketForm, setTicketForm] = useState({
+    lotId: '', firstName: '', lastName: '', cpf: '', phone: '', email: '', city: '', quantity: '1',
+  });
+  const [guestNames, setGuestNames] = useState<string[]>([]);
+  const [guestCpfs, setGuestCpfs] = useState<string[]>([]);
+  const [ticketFormError, setTicketFormError] = useState('');
+  const [createdTickets, setCreatedTickets] = useState<string[]>([]);
+
+  const selectedLot = lots.find((l) => l.id === ticketForm.lotId) ?? null;
+  const isCamaroteLot = (selectedLot?.guests_per_unit ?? 1) > 1;
+
+  const handleSelectCreateLot = (lotId: string) => {
+    const lot = lots.find((l) => l.id === lotId);
+    setTicketForm((f) => ({ ...f, lotId, quantity: '1' }));
+    if (lot && lot.guests_per_unit > 1) {
+      setGuestNames(Array(lot.guests_per_unit).fill(''));
+      setGuestCpfs(Array(lot.guests_per_unit).fill(''));
+    } else {
+      setGuestNames([]);
+      setGuestCpfs([]);
+    }
+    setTicketFormError('');
+  };
+
+  const createTicketsMutation = useMutation({
+    mutationFn: async () => {
+      const { data: firstLot } = await supabase
+        .from('lots')
+        .select('id')
+        .eq('id', ticketForm.lotId)
+        .maybeSingle();
+      if (!firstLot) throw new Error('Selecione um lote válido.');
+
+      const { data, error } = await supabase.rpc('admin_create_complimentary_order', {
+        p_lot_id: ticketForm.lotId,
+        p_buyer_name: ticketForm.firstName.trim(),
+        p_buyer_last_name: ticketForm.lastName.trim(),
+        p_buyer_cpf: ticketForm.cpf.replace(/\D/g, '') || null,
+        p_buyer_phone: ticketForm.phone.trim() || null,
+        p_buyer_email: ticketForm.email.trim(),
+        p_buyer_city: ticketForm.city.trim() || null,
+        p_quantity: parseInt(ticketForm.quantity, 10) || 1,
+        p_guest_names: isCamaroteLot ? guestNames.map((n) => n.trim()) : null,
+        p_guest_cpfs: isCamaroteLot ? guestCpfs.map((c) => c.replace(/\D/g, '')) : null,
+      });
+      if (error) throw error;
+
+      const orderId = data as string;
+      const { data: newTickets, error: ticketsError } = await supabase
+        .from('tickets')
+        .select('code')
+        .eq('order_id', orderId);
+      if (ticketsError) throw ticketsError;
+      await logAudit({ action: 'tickets_create', entity_type: 'order', entity_id: orderId, new_values: { lot_id: ticketForm.lotId, buyer_email: ticketForm.email } });
+      return (newTickets ?? []).map((t: { code: string }) => t.code);
+    },
+    onSuccess: (codes: string[]) => {
+      setCreatedTickets(codes);
+      qc.invalidateQueries({ queryKey: ['admin-orders'] });
+      qc.invalidateQueries({ queryKey: ['admin-lots'] });
+      qc.invalidateQueries({ queryKey: ['lots'] });
+      qc.invalidateQueries({ queryKey: ['participants'] });
+      qc.invalidateQueries({ queryKey: ['total-tickets-count'] });
+    },
+    onError: (err: Error) => setTicketFormError(err.message || 'Erro ao criar ingressos.'),
+  });
+
+  const handleCreateTickets = () => {
+    setTicketFormError('');
+    if (!ticketForm.lotId) { setTicketFormError('Selecione o lote.'); return; }
+    if (!ticketForm.firstName.trim()) { setTicketFormError('Informe o nome do pagante.'); return; }
+    if (!ticketForm.email.trim()) { setTicketFormError('Informe o e-mail do pagante.'); return; }
+    if (isCamaroteLot && guestNames.some((n) => !n.trim())) { setTicketFormError('Preencha o nome de todos os participantes do camarote.'); return; }
+    createTicketsMutation.mutate();
+  };
 
   const updateLotMutation = useMutation({
     mutationFn: async ({ id, total_quantity }: { id: string; total_quantity: number }) => {
@@ -705,6 +781,143 @@ export default function AdminDashboard() {
         )}
       </Modal>
 
+      {/* Create tickets modal */}
+      <Modal
+        open={createTicketsOpen}
+        onClose={() => { if (!createTicketsMutation.isPending) { setCreateTicketsOpen(false); setCreatedTickets([]); } }}
+        title="Criar Ingressos"
+        maxWidth="md"
+      >
+        {createdTickets.length > 0 ? (
+          <div className="p-6 space-y-5">
+            <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <Check size={18} className="text-emerald-400 shrink-0" />
+              <p className="text-sm text-emerald-300">{createdTickets.length} ingresso{createdTickets.length > 1 ? 's' : ''} criado{createdTickets.length > 1 ? 's' : ''} com sucesso como cortesia.</p>
+            </div>
+            <div className="space-y-2">
+              <p className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Códigos gerados</p>
+              {createdTickets.map((code) => (
+                <a
+                  key={code}
+                  href={`/ingresso/${code}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-4 py-3 rounded-xl bg-dark-800/60 border border-white/5 text-sm text-white/80 hover:border-purple-500/30 transition-colors"
+                >
+                  <span className="font-mono">{code}</span>
+                  <span className="text-xs text-purple-400">Abrir ingresso <ArrowRight size={10} className="inline" /></span>
+                </a>
+              ))}
+            </div>
+            <Button
+              onClick={() => { setCreateTicketsOpen(false); setCreatedTickets([]); }}
+              className="w-full"
+            >
+              Fechar
+            </Button>
+          </div>
+        ) : (
+          <div className="p-6 space-y-4">
+            <div className="p-4 rounded-xl bg-dark-800/60 border border-white/5">
+              <p className="text-sm text-white/80 flex items-center gap-2"><Gift size={14} className="text-emerald-400" /> Cortesia para convidados</p>
+              <p className="text-xs text-white/35 mt-1">Cria ingressos aprovados gratuitamente, sem passar pelo pagamento. Eles entram na lista de participantes normalmente.</p>
+            </div>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Lote</label>
+              <select
+                value={ticketForm.lotId}
+                onChange={(e) => handleSelectCreateLot(e.target.value)}
+                className="w-full appearance-none input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none cursor-pointer"
+              >
+                <option value="">Selecione o lote...</option>
+                {lots.map((lot) => (
+                  <option key={lot.id} value={lot.id}>
+                    {lot.name} — {lot.total_quantity - lot.sold_quantity} disponíveis
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Nome</label>
+                <input type="text" value={ticketForm.firstName} onChange={(e) => setTicketForm({ ...ticketForm, firstName: e.target.value })} placeholder="Ex: Maria" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Sobrenome</label>
+                <input type="text" value={ticketForm.lastName} onChange={(e) => setTicketForm({ ...ticketForm, lastName: e.target.value })} placeholder="Ex: Silva" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">E-mail</label>
+              <input type="email" value={ticketForm.email} onChange={(e) => setTicketForm({ ...ticketForm, email: e.target.value })} placeholder="Ex: maria@email.com" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">CPF</label>
+                <input type="text" value={ticketForm.cpf} onChange={(e) => setTicketForm({ ...ticketForm, cpf: e.target.value })} placeholder="000.000.000-00" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Telefone</label>
+                <input type="tel" value={ticketForm.phone} onChange={(e) => setTicketForm({ ...ticketForm, phone: e.target.value })} placeholder="(00) 00000-0000" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Cidade</label>
+              <input type="text" value={ticketForm.city} onChange={(e) => setTicketForm({ ...ticketForm, city: e.target.value })} placeholder="Ex: Valinhos" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
+            </div>
+            {!isCamaroteLot && (
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Quantidade de ingressos</label>
+                <input
+                  type="number"
+                  value={ticketForm.quantity}
+                  onChange={(e) => setTicketForm({ ...ticketForm, quantity: e.target.value })}
+                  min={1}
+                  max={20}
+                  disabled={!ticketForm.lotId}
+                  className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none disabled:opacity-40"
+                />
+              </div>
+            )}
+            {isCamaroteLot && (
+              <div className="space-y-3">
+                <p className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Participantes do camarote ({guestNames.length})</p>
+                <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                  {guestNames.map((name, i) => (
+                    <div key={i} className="grid grid-cols-2 gap-2 items-center">
+                      <input
+                        type="text"
+                        value={name}
+                        onChange={(e) => setGuestNames((prev) => prev.map((v, idx) => (idx === i ? e.target.value : v)))}
+                        placeholder={`Nome do convidado ${i + 1}`}
+                        className="w-full input-premium rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      />
+                      <input
+                        type="text"
+                        value={guestCpfs[i] ?? ''}
+                        onChange={(e) => setGuestCpfs((prev) => prev.map((v, idx) => (idx === i ? e.target.value : v)))}
+                        placeholder="CPF (opcional)"
+                        className="w-full input-premium rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {ticketFormError && (
+              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 flex items-start gap-3">
+                <AlertCircle size={16} className="text-red-400 shrink-0 mt-0.5" />
+                <p className="text-sm text-red-400">{ticketFormError}</p>
+              </div>
+            )}
+            <div className="flex items-center gap-3">
+              <Button variant="ghost" onClick={() => { setCreateTicketsOpen(false); setTicketFormError(''); }} className="flex-1">Cancelar</Button>
+              <Button onClick={handleCreateTickets} loading={createTicketsMutation.isPending} className="flex-1">Criar ingressos</Button>
+            </div>
+          </div>
+        )}
+      </Modal>
+
       {/* Coupon management */}
       <div className="mb-6">
         <CouponManager />
@@ -733,6 +946,12 @@ export default function AdminDashboard() {
               Participantes
             </h3>
             <div className="flex items-center gap-2">
+              <button
+                onClick={() => { setTicketForm({ lotId: '', firstName: '', lastName: '', cpf: '', phone: '', email: '', city: '', quantity: '1' }); setGuestNames([]); setGuestCpfs([]); setTicketFormError(''); setCreatedTickets([]); setCreateTicketsOpen(true); }}
+                className="flex items-center gap-2 text-xs text-emerald-400/80 hover:text-emerald-400 transition-colors px-4 py-2 border border-emerald-500/20 rounded-lg hover:border-emerald-500/40"
+              >
+                <Gift size={14} /> Criar ingressos
+              </button>
               <button
                 onClick={() => qc.invalidateQueries({ queryKey: ['admin-orders'] })}
                 className="p-2 rounded-lg border border-white/10 text-white/30 hover:text-white/70 hover:border-white/20 transition-colors"
