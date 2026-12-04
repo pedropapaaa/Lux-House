@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import {
   UserCheck, Search, Check, Clock, MapPin,
   Users, ChevronLeft, ChevronRight, DatabaseZap, LockKeyhole,
+  Pencil, Ticket,
 } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../../lib/supabase';
@@ -14,8 +15,26 @@ import { Spinner } from '../../components/ui/Spinner';
 import { Modal } from '../../components/ui/Modal';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
+import { maskCPF } from '../../lib/masks';
 
 const PAGE_SIZE = 20;
+
+interface Participant {
+  id: string;
+  code: string;
+  fullName: string;
+  email: string | null;
+  lot: string | null;
+  isUsed: boolean;
+  usedAt: string | null;
+  purchaseTime: string | null;
+  city: string | null;
+  orderId: string | null;
+  firstName: string;
+  lastName: string;
+  cpf: string;
+  phone: string;
+}
 
 export default function ParticipantsPage() {
   const { loading } = useAdminGuard();
@@ -26,6 +45,9 @@ export default function ParticipantsPage() {
   const [resetOpen, setResetOpen] = useState(false);
   const [password, setPassword] = useState('');
   const [resetError, setResetError] = useState('');
+  const [editing, setEditing] = useState<Participant | null>(null);
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', cpf: '', phone: '', city: '' });
+  const [formError, setFormError] = useState('');
   const queryClient = useQueryClient();
 
   const { data: participants = [], isLoading } = useQuery({
@@ -35,7 +57,7 @@ export default function ParticipantsPage() {
         .from('tickets')
         .select(`
           id, code, buyer_name, buyer_email, lot_name, is_used, used_at, created_at,
-          orders!inner ( event_id, buyer_last_name, buyer_city, total_amount, created_at, payment_status )
+          orders!inner ( id, event_id, buyer_name, buyer_last_name, buyer_cpf, buyer_phone, buyer_city, total_amount, created_at, payment_status )
         `)
         .eq('orders.event_id', selectedEventId)
         .order('created_at', { ascending: false });
@@ -56,6 +78,11 @@ export default function ParticipantsPage() {
       usedAt: t.used_at,
       purchaseTime: t.orders?.created_at ?? t.created_at,
       city: t.orders?.buyer_city ?? null,
+      orderId: t.orders?.id ?? null,
+      firstName: t.orders?.buyer_name ?? '',
+      lastName: t.orders?.buyer_last_name ?? '',
+      cpf: t.orders?.buyer_cpf ?? '',
+      phone: t.orders?.buyer_phone ?? '',
     }));
   }, [participants]);
 
@@ -72,6 +99,50 @@ export default function ParticipantsPage() {
 
   const totalCheckedIn = processed.filter((p) => p.isUsed).length;
   const totalNotCheckedIn = processed.length - totalCheckedIn;
+
+  const openEdit = (p: Participant) => {
+    setEditing(p);
+    setFormError('');
+    setForm({
+      firstName: p.fullName === 'Participante' ? '' : p.firstName || p.fullName,
+      lastName: p.lastName,
+      email: p.email ?? '',
+      cpf: p.cpf ? maskCPF(p.cpf) : '',
+      phone: p.phone ?? '',
+      city: p.city ?? '',
+    });
+  };
+
+  const saveEdit = useMutation({
+    mutationFn: async () => {
+      if (!editing?.orderId) throw new Error('Pedido não encontrado para este participante.');
+      if (!form.firstName.trim()) throw new Error('O nome é obrigatório.');
+
+      const { error: orderError } = await supabase
+        .from('orders')
+        .update({
+          buyer_name: form.firstName.trim(),
+          buyer_last_name: form.lastName.trim(),
+          buyer_email: form.email.trim(),
+          buyer_cpf: form.cpf.replace(/\D/g, '') || null,
+          buyer_phone: form.phone.trim(),
+          buyer_city: form.city.trim() || null,
+        })
+        .eq('id', editing.orderId);
+      if (orderError) throw orderError;
+
+      const { error: ticketError } = await supabase
+        .from('tickets')
+        .update({ buyer_name: form.firstName.trim(), buyer_email: form.email.trim() })
+        .eq('order_id', editing.orderId);
+      if (ticketError) throw ticketError;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['participants'] });
+      setEditing(null);
+    },
+    onError: (error: Error) => setFormError(error.message),
+  });
 
   const resetDatabase = useMutation({
     mutationFn: async (confirmationPassword: string) => {
@@ -161,7 +232,7 @@ export default function ParticipantsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/5">
-                  {['Participante', 'E-mail', 'Lote', 'Cidade', 'Compra', 'Check-in', 'Status'].map((h) => (
+                  {['Participante', 'E-mail', 'Lote', 'Cidade', 'Compra', 'Check-in', 'Status', 'Ações'].map((h) => (
                     <th key={h} className="text-left text-[10px] tracking-widest text-white/25 uppercase px-5 py-4 font-normal whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
@@ -190,6 +261,26 @@ export default function ParticipantsPage() {
                     <td className="px-5 py-4">
                       {p.isUsed ? <Badge variant="green"><Check size={10} className="mr-1" /> Presente</Badge> : <Badge variant="yellow"><Clock size={10} className="mr-1" /> Pendente</Badge>}
                     </td>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => openEdit(p)}
+                          title="Editar dados do pagante"
+                          className="p-2 rounded-lg border border-white/10 text-white/50 transition-colors hover:text-white hover:border-purple-500/40 hover:bg-purple-500/10"
+                        >
+                          <Pencil size={14} />
+                        </button>
+                        <a
+                          href={`/ingresso/${p.code}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Abrir ingresso"
+                          className="p-2 rounded-lg border border-white/10 text-white/50 transition-colors hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10"
+                        >
+                          <Ticket size={14} />
+                        </a>
+                      </div>
+                    </td>
                   </motion.tr>
                 ))}
               </tbody>
@@ -211,6 +302,33 @@ export default function ParticipantsPage() {
           )}
         </div>
       )}
+      <Modal open={!!editing} onClose={() => !saveEdit.isPending && setEditing(null)} title="Editar pagante" maxWidth="md">
+        {editing && (
+          <div className="p-6 space-y-4">
+            <p className="text-xs text-neutral-500 -mt-2">Editando ingresso <span className="font-semibold text-neutral-950">{editing.code}</span>. As alterações valem para todos os ingressos deste pedido.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input label="Nome" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+              <Input label="Sobrenome" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+              <div className="sm:col-span-2"><Input label="E-mail" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
+              <Input label="CPF" value={form.cpf} onChange={(e) => setForm({ ...form, cpf: maskCPF(e.target.value) })} />
+              <Input label="Telefone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+              <div className="sm:col-span-2"><Input label="Cidade" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></div>
+            </div>
+            {formError && <p className="text-sm text-red-400">{formError}</p>}
+            <div className="flex gap-3 pt-1">
+              <Button variant="ghost" onClick={() => setEditing(null)} disabled={saveEdit.isPending} className="flex-1">Cancelar</Button>
+              <Button
+                variant="mono"
+                onClick={() => { setFormError(''); saveEdit.mutate(); }}
+                loading={saveEdit.isPending}
+                className="flex-1"
+              >
+                Salvar alterações
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
       <Modal open={resetOpen} onClose={() => !resetDatabase.isPending && setResetOpen(false)} title="Limpar dados operacionais" maxWidth="sm">
         <div className="p-6 space-y-4">
           <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20">
