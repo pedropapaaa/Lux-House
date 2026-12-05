@@ -119,6 +119,21 @@ export default function CheckinLite() {
       .slice(0, 10);
   }, [list, guestSearch]);
 
+  const quickCheckin = useCallback(async (row: TicketRow) => {
+    if (row.is_used) return;
+    setBusyCode(row.code);
+    const { data, error } = await supabase
+      .from('tickets')
+      .update({ is_used: true, used_at: new Date().toISOString() })
+      .eq('code', row.code)
+      .eq('is_used', false)
+      .select('code');
+    setBusyCode(null);
+    if (error || !data?.length) return;
+    setList((prev) => prev.map((t) => (t.code === row.code ? { ...t, is_used: true, used_at: new Date().toISOString() } : t)));
+    setSessionCount((c) => c + 1);
+  }, []);
+
   const confirmCheckin = useCallback(async () => {
     if (!ticket) return;
     setState('scanning');
