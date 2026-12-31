@@ -863,7 +863,7 @@ export default function AdminDashboard() {
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-[10px] tracking-[0.2em] uppercase text-white/40 font-medium">Cidade</label>
-              <input type="text" value={ticketForm.city} onChange={(e) => setTicketForm({ ...ticketForm, city: e.target.value })} placeholder="Ex: Valinhos" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
+              <input type="text" value={ticketForm.city} onChange={(e) => setTicketForm({ ...ticketForm, city: e.target.value })} placeholder="Ex: Vinhedo" className="w-full input-premium rounded-xl px-4 py-3.5 text-sm text-white outline-none" />
             </div>
             {!isCamaroteLot && (
               <div className="flex flex-col gap-2">

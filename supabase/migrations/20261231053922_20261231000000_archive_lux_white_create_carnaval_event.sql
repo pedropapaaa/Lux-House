@@ -34,7 +34,7 @@ SELECT
 Prepare-se para viver o maior Carnaval da Lux House! Uma noite marcada por muita música, energia, cor e experiências inesquecíveis.',
   '2027-02-06',
   '21h00',
-  'Valinhos-SP',
+  'Vinhedo-SP',
   'coming_soon',
   false
 WHERE NOT EXISTS (
