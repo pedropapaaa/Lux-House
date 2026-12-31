@@ -288,25 +288,19 @@ export default function PurchaseModal({ open, onClose }: PurchaseModalProps) {
             </motion.div>
 
             {/* Name fields */}
+            {/* Full name field */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="grid sm:grid-cols-2 gap-4 mb-4"
-            >
-              <Input
-                label="Nome"
-                tone="light"
-                placeholder="Joao"
-                error={errors.name?.message}
-                {...register('name')}
-              />
-              <Input
-                label="Sobrenome"
-                tone="light"
-                placeholder="Silva"
-                error={errors.last_name?.message}
-                {...register('last_name')}
+              className="grid grid-cols-1 gap-4 mb-4"
+>
+            <Input
+              label="Nome completo"
+              tone="light"
+              placeholder="Digite seu nome completo"
+              error={errors.full_name?.message}
+              {...register('full_name')}
               />
             </motion.div>
 
