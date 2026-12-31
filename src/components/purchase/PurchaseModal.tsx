@@ -167,8 +167,8 @@ export default function PurchaseModal({ open, onClose }: PurchaseModalProps) {
         .insert({
           event_id: publicEvent?.id ?? null,
           lot_id: data.lot_id,
-          buyer_name: data.name,
-          buyer_last_name: data.last_name,
+          buyer_name: data.full_name.trim().split(/\s+/)[0],
+          buyer_last_name: data.full_name.trim().split(/\s+/).slice(1).join(' '),
           buyer_cpf: data.cpf,
           buyer_phone: data.phone,
           buyer_email: data.email,
