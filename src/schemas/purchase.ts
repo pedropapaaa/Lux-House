@@ -10,8 +10,13 @@ const guestSchema = z.object({
 
 export const purchaseSchema = z
   .object({
-    name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres'),
-    last_name: z.string().min(2, 'Sobrenome deve ter pelo menos 2 caracteres'),
+    full_name: z.string()
+      .trim()
+      .min(3, 'Digite seu nome completo')
+      .refine(
+        (value) => value.split(/\s+/).length >= 2,
+        'Informe seu nome e sobrenome'
+      ),
     cpf: z.string().regex(cpfRegex, 'CPF inválido (ex: 000.000.000-00)'),
     phone: z.string().regex(phoneRegex, 'Telefone inválido (ex: (11) 99999-9999)'),
     email: z.string().email('E-mail inválido'),
