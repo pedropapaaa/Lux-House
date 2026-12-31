@@ -15,36 +15,36 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
   const salesEnabled = settings?.sales_enabled ?? true;
   const eventDate = event?.event_date ? new Date(`${event.event_date}T00:00:00`) : null;
   const canBuy = Boolean(event && salesEnabled && event.status !== 'coming_soon' && event.status !== 'ended');
-  const dateLabel = eventDate ? `${WEEKDAYS[eventDate.getDay()]}, ${eventDate.getDate()} de ${MONTHS[eventDate.getMonth()]}` : 'Sexta-feira, 04 de dezembro';
+  const dateLabel = eventDate ? `${WEEKDAYS[eventDate.getDay()]}, ${eventDate.getDate()} de ${MONTHS[eventDate.getMonth()]}` : 'Sábado, 06 de fevereiro';
   const timeLabel = event?.event_time || 'A partir das 21h';
   const location = event?.location || 'Av. Celestino José dos Santos, 25, Valinhos–SP';
   const buyLabel = canBuy ? 'Comprar ingresso' : event?.status === 'ended' ? 'Evento encerrado' : 'Vendas em breve';
-  const countdownDate = event?.event_date ?? '2026-12-04';
+  const countdownDate = event?.event_date ?? '2027-02-06';
   const countdownTime = event?.event_time ?? '21h00';
 
   return (
     <section id="home" className="relative min-h-[760px] overflow-hidden bg-[#f5f5f3] text-neutral-950 sm:min-h-[820px] lg:min-h-[900px]">
-      <img src="/images/hero-banner.webp" alt="Festa do Branco" className="absolute inset-0 h-full w-full object-cover object-center opacity-35" loading="eager" fetchPriority="high" />
+      <img src="/images/hero-carnaval.webp" alt="Lux Carnaval" className="absolute inset-0 h-full w-full object-cover object-center opacity-40" loading="eager" fetchPriority="high" />
       <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/55 to-white/10" />
       <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/80" />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent" />
 
       <motion.img
-        src="/images/Retrato_de_homem_em_traje_branco_fazendo_silencio.png"
-        alt="DJ Guhmix em traje branco"
+        src="/images/carnaval-retrato.webp"
+        alt="Passista do Lux Carnaval"
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="pointer-events-none absolute bottom-0 right-[-14%] z-20 h-[86%] w-auto max-w-none object-contain object-bottom opacity-60 sm:right-[1%] sm:h-[78%] sm:opacity-100 lg:right-[10%] lg:z-20 lg:h-[92%]"
+        className="pointer-events-none absolute bottom-0 right-[-14%] z-20 h-[86%] w-auto max-w-none object-contain object-bottom opacity-60 sm:right-[1%] sm:h-[78%] sm:opacity-100 lg:right-[10%] lg:z-20 lg:h-[92%] mix-blend-luminosity sm:mix-blend-normal"
       />
 
       <div className="relative z-30 mx-auto flex min-h-[760px] max-w-[1440px] flex-col justify-end px-5 pb-12 pt-32 sm:min-h-[820px] sm:px-10 sm:pb-16 lg:min-h-[900px] lg:px-16 lg:pb-20">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-24">
           <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} className="max-w-[610px]">
             <span className="inline-flex items-center gap-2 border border-neutral-950/25 bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm"><span className="h-1.5 w-1.5 rounded-full bg-neutral-950" />Ingressos à venda</span>
-            <h1 className="mt-5 max-w-[8ch] font-display text-7xl font-black uppercase leading-[0.82] tracking-[-0.06em] sm:text-8xl lg:text-[8.5rem]">Lux White</h1>
+            <h1 className="mt-5 max-w-[10ch] font-display text-7xl font-black uppercase leading-[0.82] tracking-[-0.06em] sm:text-8xl lg:text-[8.5rem]">Lux Carnaval</h1>
             <div className="mt-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-700"><span className="h-px w-12 bg-neutral-950" />Lux House apresenta</div>
-            <p className="mt-6 max-w-lg text-sm leading-6 text-neutral-800 sm:text-base">Prepare-se para viver uma edição especial da Lux House. Uma noite marcada por muita música, energia, elegância e experiências inesquecíveis.</p>
+            <p className="mt-6 max-w-lg text-sm leading-6 text-neutral-800 sm:text-base">Prepare-se para viver o maior Carnaval da Lux House. Uma noite marcada por muita música, energia, cor e experiências inesquecíveis.</p>
             <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-3">
               {[{ Icon: Calendar, label: dateLabel }, { Icon: Clock, label: timeLabel }, { Icon: MapPin, label: location }].map(({ Icon, label }) => <div key={label} className="flex items-center gap-3 border-t border-neutral-950/20 pt-3 text-sm font-medium"><Icon size={17} />{label}</div>)}
             </div>

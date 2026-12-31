@@ -68,7 +68,7 @@ export default function Navbar({ onBuyClick }: NavbarProps) {
           <span className={`h-8 w-px ${scrolled ? 'bg-white/25' : 'bg-black/20'}`} aria-hidden />
           <span className="leading-none">
             <span className={`block text-[13px] sm:text-[15px] font-bold tracking-[0.18em] ${scrolled ? 'text-white' : 'text-neutral-950'}`}>LUX HOUSE</span>
-            <span className={`block mt-1 text-[8px] sm:text-[9px] font-semibold tracking-[0.42em] uppercase ${scrolled ? 'text-white/50' : 'text-neutral-500'}`}>Festa do Branco</span>
+            <span className={`block mt-1 text-[8px] sm:text-[9px] font-semibold tracking-[0.42em] uppercase ${scrolled ? 'text-white/50' : 'text-neutral-500'}`}>Carnaval</span>
           </span>
         </Link>
 
