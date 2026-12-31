@@ -1335,3 +1335,42 @@ button, a { touch-action: manipulation; }
   background: #190d24 !important;
   border-color: #190d24 !important;
 }
+
+.landing-carnaval .carnival-hero__logo-ring {
+  background-image: linear-gradient(rgba(255, 239, 87, 0.68), rgba(255, 223, 24, 0.76)), url('/images/Ondas_Psicodelicas_em_Amarelo_Dourado.png');
+  background-position: center;
+  background-size: cover;
+  animation: carnival-breathe 7s ease-in-out infinite;
+}
+
+.landing-carnaval .carnival-hero__logo-ring-inner {
+  animation: carnival-ring-spin 28s linear infinite;
+  background: repeating-conic-gradient(from 0deg, transparent 0deg 12deg, rgba(127, 10, 158, 0.24) 12deg 14deg, transparent 14deg 27deg);
+}
+
+.landing-carnaval .carnival-hero__countdown {
+  box-shadow: 5px 6px 0 rgba(25, 13, 36, 0.9);
+}
+
+@keyframes carnival-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 639px) {
+  .landing-carnaval .carnival-hero__logo-ring {
+    width: min(96vw, 500px);
+    padding: 1.15rem;
+    box-shadow: 8px 11px 0 #190d24;
+  }
+
+  .landing-carnaval .carnival-hero__countdown {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-carnaval .carnival-hero__logo-ring,
+  .landing-carnaval .carnival-hero__logo-ring-inner {
+    animation: none;
+  }
+}
