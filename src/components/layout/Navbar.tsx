@@ -51,12 +51,12 @@ export default function Navbar({ onBuyClick }: NavbarProps) {
       <div className="lux-container flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 sm:gap-4 group">
           <img
-            src="/images/Monograma_LH_em_Fundo_Retro_Vibrante_(1).png"
-            alt="Monograma Lux House"
-            width={1254}
-            height={1254}
+            src="/images/monograma-lh.webp"
+            alt="Lux House"
+            width={48}
+            height={48}
             loading="eager"
-            className={`h-10 w-10 sm:h-11 sm:w-11 object-contain rounded-full ring-1 ${scrolled ? 'ring-orange-200' : 'ring-black/15'} bg-white/90 p-0.5 drop-shadow-[0_3px_8px_rgba(25,13,36,0.18)]`}
+            className={`h-10 w-10 sm:h-11 sm:w-11 object-contain rounded-full ring-1 ${scrolled ? 'ring-orange-200' : 'ring-black/15'} bg-white/90 p-0.5`}
           />
           <span className={`h-8 w-px ${scrolled ? 'bg-orange-200' : 'bg-black/20'}`} aria-hidden />
           <span className="leading-none">

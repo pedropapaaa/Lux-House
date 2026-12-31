@@ -24,7 +24,7 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
   const dateBadge = eventDate ? `${String(eventDate.getDate()).padStart(2, '0')}/${String(eventDate.getMonth() + 1).padStart(2, '0')}` : 'Em breve';
 
   return (
-    <section id="home" className="carnival-hero relative min-h-[760px] overflow-hidden text-[#190d24] sm:min-h-[900px]">
+    <section id="home" className="carnival-hero relative min-h-0 overflow-hidden text-[#190d24] sm:min-h-[900px]">
       <div className="carnival-hero__noise absolute inset-0" aria-hidden="true" />
       <div className="carnival-hero__rays absolute inset-0" aria-hidden="true" />
       <div className="carnival-hero__spark carnival-hero__spark--one" aria-hidden="true"><Sparkles size={28} /></div>
@@ -32,7 +32,7 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
       <div className="carnival-hero__dot carnival-hero__dot--one" aria-hidden="true" />
       <div className="carnival-hero__dot carnival-hero__dot--two" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto grid min-h-[760px] max-w-[1440px] items-center gap-10 px-4 pb-12 pt-28 sm:min-h-[900px] sm:px-10 sm:pb-16 sm:pt-32 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-16 lg:pt-28">
+      <div className="relative z-10 mx-auto grid min-h-0 max-w-[1440px] items-center gap-6 px-4 pb-8 pt-20 sm:min-h-[900px] sm:gap-10 sm:px-10 sm:pb-16 sm:pt-32 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-16 lg:pt-28">
         <motion.div
           initial={{ opacity: 0, x: -22 }}
           animate={{ opacity: 1, x: 0 }}
@@ -49,22 +49,22 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
             alt="Lux House Carnaval"
             width={1121}
             height={521}
-            className="mt-6 h-auto w-full max-w-[760px] object-contain object-center drop-shadow-[7px_10px_0_rgba(25,13,36,0.9)] lg:object-left"
+            className="mt-4 h-auto w-full max-w-[760px] object-contain object-center sm:mt-6 drop-shadow-[7px_10px_0_rgba(25,13,36,0.9)] lg:object-left"
             loading="eager"
             decoding="async"
           />
 
-          <div className="mt-7 flex w-full flex-wrap justify-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] lg:justify-start">
+          <div className="mt-4 flex w-full flex-wrap justify-center gap-2 sm:mt-7 text-[10px] font-bold uppercase tracking-[0.16em] lg:justify-start">
             <span className="rounded-full bg-[#ffef57] px-3 py-2">{dateBadge}</span>
             <span className="rounded-full bg-[#8d0caf] px-3 py-2 text-white">{timeLabel}</span>
             <span className="rounded-full bg-[#ff542b] px-3 py-2 text-white">{location}</span>
           </div>
 
-          <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-[#2b1634] sm:text-lg">
+          <p className="mt-4 max-w-xl sm:mt-6 text-base font-semibold leading-7 text-[#2b1634] sm:text-lg">
             Uma noite de música, cor e folia para abrir o ano do jeito Lux House.
           </p>
 
-          <div className="mt-7 grid w-full max-w-xl gap-3 text-left sm:grid-cols-3">
+          <div className="mt-5 grid w-full max-w-xl gap-2.5 sm:mt-7 sm:gap-3 text-left sm:grid-cols-3">
             {[{ Icon: Calendar, label: dateLabel }, { Icon: Clock, label: timeLabel }, { Icon: MapPin, label: location }].map(({ Icon, label }) => (
               <div key={label} className="flex min-w-0 items-center gap-2 rounded-2xl border border-[#190d24]/15 bg-[#fff5a9]/70 px-3 py-3 text-xs font-bold leading-4 text-[#2b1634] backdrop-blur-sm">
                 <Icon size={16} className="shrink-0 text-[#8d0caf]" />
@@ -73,7 +73,7 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
             ))}
           </div>
 
-          <div className="mt-8 flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+          <div className="mt-5 flex w-full flex-col items-center gap-3 sm:mt-8 sm:gap-4 sm:flex-row sm:justify-center lg:justify-start">
             <button
               onClick={canBuy ? onBuyClick : undefined}
               disabled={!canBuy}
@@ -92,7 +92,7 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
           className="relative order-2 mx-auto flex w-full max-w-[570px] items-center justify-center lg:order-2"
         >
           <div className="carnival-hero__halo" aria-hidden="true" />
-          <div className="relative flex w-full flex-col items-center py-3 sm:py-8">
+          <div className="relative flex w-full flex-col items-center py-0 sm:py-8">
             <div className="mb-4 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.24em] text-[#7f0a9e] lg:hidden">
               <span className="h-px w-8 bg-[#7f0a9e]/50" />
               Prepare a fantasia
@@ -112,7 +112,7 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
               <div className="carnival-hero__ticket-tag absolute bottom-[5%] left-[7%] z-20 rotate-[-6deg] rounded-full bg-[#ff542b] px-4 py-2 text-[9px] font-black uppercase tracking-[0.16em] text-white shadow-[4px_5px_0_#190d24] sm:px-5 sm:py-3">Ingressos disponíveis</div>
             </div>
             {event?.status !== 'ended' && (
-              <div className="carnival-hero__countdown mt-6 rounded-2xl border-2 border-[#190d24]/20 bg-[#fff5a9]/80 p-3 sm:mt-9 sm:p-4">
+              <div className="carnival-hero__countdown mt-4 rounded-2xl border-2 border-[#190d24]/20 bg-[#fff5a9]/80 p-3 sm:mt-9 sm:p-4">
                 <CountdownTimer eventDate={countdownDate} eventTime={countdownTime} />
               </div>
             )}
