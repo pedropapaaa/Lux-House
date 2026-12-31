@@ -51,7 +51,7 @@ export default function Navbar({ onBuyClick }: NavbarProps) {
       <div className="lux-container flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 sm:gap-4 group">
           <img
-            src="/images/monograma-lh.webp"
+            src="/images/Monograma_LH_em_Fundo_Retrô_Vibrante_(1).png"
             alt="Lux House"
             width={48}
             height={48}
