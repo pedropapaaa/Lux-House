@@ -49,9 +49,9 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
           />
 
           <div className="mt-7 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-[0.16em]">
-            <span className="rounded-full bg-[#ffef57] px-3 py-2">30 jan</span>
-            <span className="rounded-full bg-[#8d0caf] px-3 py-2 text-white">20 horas</span>
-            <span className="rounded-full bg-[#ff542b] px-3 py-2 text-white">Villa Rosa</span>
+            <span className="rounded-full bg-[#ffef57] px-3 py-2">{eventDate ? `${String(eventDate.getDate()).padStart(2, '0')}/${String(eventDate.getMonth() + 1).padStart(2, '0')}` : 'Em breve'}</span>
+            <span className="rounded-full bg-[#8d0caf] px-3 py-2 text-white">{timeLabel}</span>
+            <span className="rounded-full bg-[#ff542b] px-3 py-2 text-white">{location}</span>
           </div>
 
           <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-[#2b1634] sm:text-lg">

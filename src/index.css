@@ -1041,6 +1041,207 @@ button, a { touch-action: manipulation; }
   background: linear-gradient(135deg, #fff9ed 0%, #ffe8b1 58%, #ffc36e 100%) !important;
 }
 
+.landing-carnaval .carnival-hero {
+  background-color: #f5d612 !important;
+  background-image: url('/images/Ondas_Psicodelicas_em_Amarelo_Dourado.png') !important;
+  background-position: center;
+  background-size: cover;
+  color: #190d24 !important;
+}
+
+.landing-carnaval .carnival-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 230, 33, 0.94), rgba(255, 220, 20, 0.7) 54%, rgba(244, 78, 45, 0.42));
+  pointer-events: none;
+}
+
+.landing-carnaval .carnival-hero__noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.landing-carnaval .carnival-hero .cd-box {
+  width: 48px;
+  height: 48px;
+  background: #190d24 !important;
+  border-color: #190d24 !important;
+  box-shadow: 4px 5px 0 rgba(255, 239, 87, 0.9) !important;
+}
+
+.landing-carnaval .carnival-hero .cd-digit {
+  color: #ffef57 !important;
+}
+
+.landing-carnaval .carnival-hero .cd-label,
+.landing-carnaval .carnival-hero .cd-title {
+  color: #190d24 !important;
+}
+
+@media (max-width: 639px) {
+  .landing-carnaval .carnival-hero {
+    background-position: 36% center;
+  }
+
+  .landing-carnaval .carnival-hero::before {
+    background: rgba(255, 223, 24, 0.84);
+  }
+}
+
+.payment-carnaval {
+  --payment-ink: #1b0e25;
+  --payment-purple: #7f0a9e;
+  --payment-yellow: #ffe33b;
+  --payment-cream: #fff8dc;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #f6d719 !important;
+  background-image: linear-gradient(rgba(246, 215, 25, 0.9), rgba(246, 215, 25, 0.9)), url('/images/Ondas_Psicodelicas_em_Amarelo_Dourado.png') !important;
+  background-position: center;
+  background-size: cover;
+  color: var(--payment-ink) !important;
+}
+
+.payment-carnaval::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 8% 12%, rgba(127, 10, 158, 0.24), transparent 25%), radial-gradient(circle at 94% 88%, rgba(255, 84, 43, 0.3), transparent 26%);
+  pointer-events: none;
+}
+
+.payment-carnaval > * {
+  position: relative;
+  z-index: 1;
+}
+
+.payment-carnaval .bg-white {
+  background-color: var(--payment-cream) !important;
+}
+
+.payment-carnaval .border-neutral-200,
+.payment-carnaval .border-neutral-300 {
+  border-color: rgba(27, 14, 37, 0.18) !important;
+}
+
+.payment-carnaval .text-neutral-950,
+.payment-carnaval .text-neutral-800 {
+  color: var(--payment-ink) !important;
+}
+
+.payment-carnaval .text-neutral-600,
+.payment-carnaval .text-neutral-500,
+.payment-carnaval .text-neutral-400 {
+  color: #6e5239 !important;
+}
+
+.payment-carnaval .bg-neutral-950 {
+  background-color: var(--payment-ink) !important;
+}
+
+.payment-carnaval .rounded-full.bg-neutral-950 {
+  box-shadow: 0 10px 22px rgba(27, 14, 37, 0.2);
+}
+
+.payment-carnaval .shadow-sm,
+.payment-carnaval .shadow-\[0_20px_55px_rgba\(0\,0\,0\,0\.08\)\] {
+  box-shadow: 0 18px 42px rgba(27, 14, 37, 0.14) !important;
+}
+
+.payment-carnaval header > a {
+  border: 4px solid var(--payment-ink);
+  background: var(--payment-yellow) !important;
+  box-shadow: 7px 8px 0 var(--payment-ink);
+}
+
+.payment-carnaval header > div {
+  border-color: rgba(27, 14, 37, 0.18) !important;
+  background-color: rgba(255, 248, 220, 0.82) !important;
+}
+
+.payment-carnaval header > div .bg-neutral-950 {
+  background-color: #ff542b !important;
+}
+
+.payment-carnaval h1,
+.payment-carnaval h2 {
+  color: var(--payment-ink) !important;
+  text-shadow: 2px 2px 0 rgba(255, 248, 220, 0.78);
+}
+
+.payment-carnaval section {
+  backdrop-filter: blur(3px);
+}
+
+.payment-carnaval .payment-countdown {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--payment-ink);
+}
+
+.payment-countdown__icon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--payment-purple);
+  color: var(--payment-yellow);
+}
+
+.payment-countdown__time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.payment-countdown__value {
+  color: var(--payment-ink);
+  font-family: 'Sora', 'Inter', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-countdown__separator {
+  color: var(--payment-purple);
+  font-weight: 800;
+}
+
+.payment-countdown__label {
+  color: #6e5239;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.payment-countdown--urgent .payment-countdown__icon {
+  background: #ff542b;
+  color: #fff8dc;
+}
+
+.payment-countdown--urgent .payment-countdown__value,
+.payment-countdown--urgent .payment-countdown__separator {
+  color: #c22f1b;
+}
+
+@media (max-width: 639px) {
+  .payment-carnaval {
+    background-image: linear-gradient(rgba(246, 215, 25, 0.94), rgba(246, 215, 25, 0.94)), url('/images/Ondas_Psicodelicas_em_Amarelo_Dourado.png') !important;
+  }
+
+  .payment-carnaval section {
+    backdrop-filter: none;
+  }
+}
+
+
 .landing-carnaval #home > .bg-gradient-to-r {
   background-image: linear-gradient(to right, rgba(255, 249, 237, 0.98), rgba(255, 244, 223, 0.76), rgba(255, 194, 108, 0.18)) !important;
 }
@@ -1121,3 +1322,16 @@ button, a { touch-action: manipulation; }
   color: #80533d !important;
 }
 
+.landing-carnaval #home.carnival-hero {
+  background-color: #f5d612 !important;
+  background-image: url('/images/Ondas_Psicodelicas_em_Amarelo_Dourado.png') !important;
+  background-position: center;
+  background-size: cover;
+}
+
+.landing-carnaval #home.carnival-hero .cd-box {
+  width: 48px;
+  height: 48px;
+  background: #190d24 !important;
+  border-color: #190d24 !important;
+}
