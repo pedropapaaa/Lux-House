@@ -11,16 +11,19 @@
 ## Brand personality & voice
 
 - Tone direct and operational; responses in pt-BR, clear and action-oriented.
-- User favors "clean", lightweight aesthetics; uses visual references as art direction only, never as data source — event info must come from registered data.
+- User favors "clean", lightweight aesthetics; visual references are art direction only, never a data source — event info must come from registered data.
+- User is critical of approximate/recreated art: prefers the official PNG assets over any CSS-recreated stand-ins, and demands strict visual alignment on mobile.
 
 ## Visual design & UX direction
 
 - Vite + React + Tailwind CSS + Lucide React icons (per `.bolt/prompt`).
 - **Public palette**: warm marrom text instead of black; section backgrounds progress creme → amarelo-manteiga → laranja solar → coral; coral accents; golden card details; footer laranja/amarelo gradient. Public areas avoid purple, magenta, black backgrounds.
-- **Hero (landing)**: official event logo PNG "LUX HOUSE CARNAVAL" as the visual centerpiece — post/card overlay removed; enlarged logo especially on mobile. Preserved elements: countdown regressiva, "Ingressos disponíveis", "Prepare a fantasia", purchase CTA, pop-up. Effects kept/expanded: psychedelic waves, raios, brilho, halo, confetes. No hardcoded event details — data comes from the registered event.
+- **Hero (landing)**: official event logo PNG is the visual centerpiece — no recreated text or yellow circle/card overlays; especially prominent on mobile. Preserved elements: countdown regressiva, "Ingressos disponíveis", "Prepare a fantasia", purchase CTA, pop-up, and effects (psychedelic waves, raios, brilho, halo, confetes). No hardcoded event details — data comes from the registered event.
+- **Navbar logo**: uses the official retro PNG (user-supplied), not a monogram/recreation.
+- **Mobile alignment is a hard requirement**: hero title, selos, info, and CTA must be centered and properly aligned on phones; desktop keeps a two-area split layout. Avoid decorative circles or recreated graphics on mobile.
 - **Checkout page** shares the same carnival identity: warm palette on counter, cards, QR Code, status, retro monogram.
 - **Mobile-first behavior**: compact hero on phones (portrait on desktop only), decorative animations disabled on mobile, blur/backdrop simplified, responsive scaling, explicit image dimensions to avoid layout shift. On mobile, "Prepare a fantasia" sits with the enlarged logo to avoid repetition with the desktop bottom strip.
-- Lightweight loading: only the two used fonts, no unnecessary preconnects, hero image compressed (~194KB) at `/images/hero-carnaval.webp`; banner images are external links; only referenced assets kept in public (~3.4MB).
+- Lightweight loading: only the two used fonts, hero image compressed at `/images/hero-carnaval.webp`; banner images are external links; public assets kept minimal (~3.4MB).
 - Production-grade, non-cookie-cutter UI; don't invent new sections; admin panel intentionally unchanged visually.
 - Purchase page shows one active lote plus active camarote(s) together.
 - Admin uses tabbed layout ("Participantes", check-in); "Ações" column; edit flows in modals; action buttons (atualizar, CSV, "Criar ingressos" modal) beside the participants list.
@@ -45,3 +48,4 @@
 - Unverified whether the check-in session counter should persist across reloads (currently session-only).
 - Whether admin panel should later adopt the warm palette (currently intentionally unchanged).
 - Whether the palette progression should extend to other surfaces beyond landing/checkout.
+- Whether the removed yellow circle/monogram composition should stay retired across all pages (checkout still uses a retro monogram).

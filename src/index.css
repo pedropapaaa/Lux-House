@@ -1374,3 +1374,57 @@ button, a { touch-action: manipulation; }
     animation: none;
   }
 }
+
+.landing-carnaval .carnival-hero__emblem {
+  min-height: min(62vw, 560px);
+}
+
+.landing-carnaval .carnival-hero__emblem-burst {
+  position: absolute;
+  width: min(82vw, 500px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 2deg, rgba(127, 10, 158, 0.42) 0deg 9deg, transparent 9deg 23deg);
+  opacity: 0.62;
+  animation: carnival-rays 34s linear infinite reverse;
+  pointer-events: none;
+}
+
+.landing-carnaval .carnival-hero__emblem-image {
+  filter: drop-shadow(10px 14px 0 rgba(25, 13, 36, 0.92)) drop-shadow(0 18px 28px rgba(127, 10, 158, 0.25));
+}
+
+.landing-carnaval .carnival-hero__ticket-tag {
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .landing-carnaval .carnival-hero__emblem {
+    min-height: 0;
+    padding-inline: 0;
+  }
+
+  .landing-carnaval .carnival-hero__emblem-burst {
+    width: 88vw;
+    opacity: 0.48;
+    animation-duration: 48s;
+  }
+
+  .landing-carnaval .carnival-hero__emblem-image {
+    width: min(96vw, 560px);
+    filter: drop-shadow(6px 9px 0 rgba(25, 13, 36, 0.92)) drop-shadow(0 12px 18px rgba(127, 10, 158, 0.22));
+  }
+
+  .landing-carnaval .carnival-hero__ticket-tag {
+    left: 2%;
+    bottom: 4%;
+    font-size: 8px;
+    padding: 0.55rem 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-carnaval .carnival-hero__emblem-burst {
+    animation: none;
+  }
+}

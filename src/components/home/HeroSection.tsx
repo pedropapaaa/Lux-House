@@ -32,12 +32,12 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
       <div className="carnival-hero__dot carnival-hero__dot--one" aria-hidden="true" />
       <div className="carnival-hero__dot carnival-hero__dot--two" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto grid min-h-[760px] max-w-[1440px] items-center gap-10 px-5 pb-12 pt-32 sm:min-h-[900px] sm:px-10 sm:pb-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-16 lg:pt-28">
+      <div className="relative z-10 mx-auto grid min-h-[760px] max-w-[1440px] items-center gap-10 px-4 pb-12 pt-28 sm:min-h-[900px] sm:px-10 sm:pb-16 sm:pt-32 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-16 lg:pt-28">
         <motion.div
           initial={{ opacity: 0, x: -22 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7 }}
-          className="order-1 lg:order-1"
+          className="order-1 flex min-w-0 flex-col items-center text-center lg:order-1 lg:items-start lg:text-left"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-[#190d24]/25 bg-[#190d24] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#ffe874] shadow-[0_8px_24px_rgba(25,13,36,0.18)]">
             <span className="h-2 w-2 rounded-full bg-[#ff542b] shadow-[0_0_12px_#ff542b]" />
@@ -47,14 +47,14 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
           <img
             src="/images/carnavou.jpg_(1)_(1).png"
             alt="Lux House Carnaval"
-            width={816}
-            height={400}
-            className="mt-7 w-[calc(100%+18px)] max-w-[760px] -translate-x-2 object-contain object-left drop-shadow-[8px_12px_0_rgba(25,13,36,0.92)] sm:w-full sm:translate-x-0"
+            width={1121}
+            height={521}
+            className="mt-6 h-auto w-full max-w-[760px] object-contain object-center drop-shadow-[7px_10px_0_rgba(25,13,36,0.9)] lg:object-left"
             loading="eager"
             decoding="async"
           />
 
-          <div className="mt-7 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-[0.16em]">
+          <div className="mt-7 flex w-full flex-wrap justify-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] lg:justify-start">
             <span className="rounded-full bg-[#ffef57] px-3 py-2">{dateBadge}</span>
             <span className="rounded-full bg-[#8d0caf] px-3 py-2 text-white">{timeLabel}</span>
             <span className="rounded-full bg-[#ff542b] px-3 py-2 text-white">{location}</span>
@@ -64,16 +64,16 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
             Uma noite de música, cor e folia para abrir o ano do jeito Lux House.
           </p>
 
-          <div className="mt-7 grid max-w-xl gap-3 sm:grid-cols-3">
+          <div className="mt-7 grid w-full max-w-xl gap-3 text-left sm:grid-cols-3">
             {[{ Icon: Calendar, label: dateLabel }, { Icon: Clock, label: timeLabel }, { Icon: MapPin, label: location }].map(({ Icon, label }) => (
-              <div key={label} className="flex items-center gap-2 rounded-2xl border border-[#190d24]/15 bg-[#fff5a9]/70 px-3 py-3 text-xs font-bold leading-4 text-[#2b1634] backdrop-blur-sm">
+              <div key={label} className="flex min-w-0 items-center gap-2 rounded-2xl border border-[#190d24]/15 bg-[#fff5a9]/70 px-3 py-3 text-xs font-bold leading-4 text-[#2b1634] backdrop-blur-sm">
                 <Icon size={16} className="shrink-0 text-[#8d0caf]" />
-                {label}
+                <span className="min-w-0 break-words">{label}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="mt-8 flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
             <button
               onClick={canBuy ? onBuyClick : undefined}
               disabled={!canBuy}
@@ -92,29 +92,27 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
           className="relative order-2 mx-auto flex w-full max-w-[570px] items-center justify-center lg:order-2"
         >
           <div className="carnival-hero__halo" aria-hidden="true" />
-          <div className="relative flex w-full flex-col items-center py-5 sm:py-8">
+          <div className="relative flex w-full flex-col items-center py-3 sm:py-8">
             <div className="mb-4 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.24em] text-[#7f0a9e] lg:hidden">
-              <span className="h-px w-10 bg-[#7f0a9e]/50" />
+              <span className="h-px w-8 bg-[#7f0a9e]/50" />
               Prepare a fantasia
-              <span className="h-px w-10 bg-[#7f0a9e]/50" />
+              <span className="h-px w-8 bg-[#7f0a9e]/50" />
             </div>
-            <div className="carnival-hero__logo-ring relative flex aspect-square w-[min(92vw,500px)] items-center justify-center rounded-full border-[3px] border-[#190d24] bg-[#ffef57]/70 p-5 shadow-[12px_16px_0_#190d24] sm:p-8">
-              <div className="carnival-hero__logo-ring-inner absolute inset-4 rounded-full border border-[#7f0a9e]/50 sm:inset-7" aria-hidden="true" />
+            <div className="carnival-hero__emblem relative flex w-full items-center justify-center">
+              <div className="carnival-hero__emblem-burst" aria-hidden="true" />
               <img
-                src="/images/Monograma_LH_em_Fundo_Retro_Vibrante.png"
-                alt="Monograma Lux House"
-                width={160}
-                height={160}
-                className="absolute right-[9%] top-[8%] z-10 h-20 w-20 rounded-full border-2 border-[#190d24] object-cover shadow-[4px_5px_0_#190d24] sm:h-28 sm:w-28"
+                src="/images/Monograma_LH_em_Fundo_Retro_Vibrante_(1).png"
+                alt="Monograma retro Lux House"
+                width={1254}
+                height={1254}
+                className="carnival-hero__emblem-image relative z-10 h-auto w-[min(92vw,560px)] object-contain"
+                loading="eager"
+                decoding="async"
               />
-              <div className="relative z-10 w-full -rotate-3 text-center">
-                <p className="font-display text-[clamp(2.4rem,7vw,5.8rem)] font-black uppercase leading-[0.76] tracking-[-0.09em] text-[#190d24] [text-shadow:3px_3px_0_#fff5a9]">Lux House</p>
-                <p className="mt-3 font-display text-[clamp(2.8rem,8vw,7rem)] font-black uppercase leading-[0.76] tracking-[-0.1em] text-[#7f0a9e] [text-shadow:4px_4px_0_#190d24]">Carnaval</p>
-              </div>
-              <div className="absolute bottom-[11%] left-[10%] z-10 rotate-[-8deg] rounded-full bg-[#ff542b] px-4 py-2 text-[9px] font-black uppercase tracking-[0.18em] text-white shadow-[4px_5px_0_#190d24] sm:px-5 sm:py-3">Ingressos disponíveis</div>
+              <div className="carnival-hero__ticket-tag absolute bottom-[5%] left-[7%] z-20 rotate-[-6deg] rounded-full bg-[#ff542b] px-4 py-2 text-[9px] font-black uppercase tracking-[0.16em] text-white shadow-[4px_5px_0_#190d24] sm:px-5 sm:py-3">Ingressos disponíveis</div>
             </div>
             {event?.status !== 'ended' && (
-              <div className="carnival-hero__countdown mt-9 rounded-2xl border-2 border-[#190d24]/20 bg-[#fff5a9]/80 p-3 sm:p-4">
+              <div className="carnival-hero__countdown mt-6 rounded-2xl border-2 border-[#190d24]/20 bg-[#fff5a9]/80 p-3 sm:mt-9 sm:p-4">
                 <CountdownTimer eventDate={countdownDate} eventTime={countdownTime} />
               </div>
             )}
