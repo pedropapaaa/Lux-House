@@ -11,16 +11,20 @@
 ## Brand personality & voice
 
 - Tone is direct and operational; user issues concise instructions in Portuguese.
-- Responses should be in pt-BR, clear and action-oriented.
-- User favors "clean", fluid aesthetics — light visuals without over-designed additions.
+- Responses in pt-BR, clear and action-oriented.
+- User favors "clean", fluid aesthetics — light visuals without over-designed additions; values exploration via visual references (e.g. inspiration files) without copying the reference's content/branding.
 
 ## Visual design & UX direction
 
 - Vite + React + Tailwind CSS + Lucide React icons (per `.bolt/prompt`).
-- **Color palette (public site, Carnaval theme)**: white/cream base with soft orange (primary buttons) and golden yellow accents; warm, light, festive yet clean. Old dark/magenta/purple identity removed from public pages.
+- **Color palette (public site, evolved via user-supplied inspiration file)**:
+  - Warm text color: marrom quente replaces black/dark text throughout public pages.
+  - Section backgrounds progress through creme → amarelo-manteiga → laranja solar → coral, giving depth and alternation between sections instead of a single flat base.
+  - Top/hero is more vibrant (creme to amarelo-manteiga gradient feel); info sections use coral accents; cards carry golden/dourado details.
+  - Footer has a laranja/amarelo gradient with marrom text and marrom button for contrast.
 - Palette applies to public-facing areas only (buttons, counters, navigation, attractions, location, footer, purchase modal); admin panel and purchase flow logic remain untouched.
 - Avoid purple, magenta, black backgrounds in public areas.
-- Production-grade, non-cookie-cutter UI; keep existing layout, don't invent new sections.
+- Production-grade, non-cookie-cutter UI; keep existing layout, don't invent new sections or unnecessary elements.
 - Purchase page must show one active lote plus active camarote(s) together at all times.
 - Admin panel uses tabbed layout (e.g. "Participantes", check-in); per-row action buttons in an "Ações" column; edit flows open in modals.
 - Main tab ("Início") has action buttons beside the participants list: atualizar, CSV, and "Criar ingressos" (opens modal).
@@ -41,7 +45,8 @@
 - Courtesy tickets are created already approved (no payment step); appear in participants list and stats.
 - Ticket creation and check-in are admin-only (auth-gated DB functions); auth requirements and secure storage references kept, no credentials stored in memory.
 - CPF masks/components exist and were reused for admin forms.
-- Color retheme was scoped to public pages; changes to check-in must stay isolated to that tab.
+- Color retheme scoped to public pages; check-in changes must stay isolated to that tab.
+- Palette expansion used the user's inspiration file as direction only (no copying of the reference event's content/branding); structure kept identical, validation passing.
 
 ## Open questions & assumptions
 
@@ -49,4 +54,5 @@
 - Unclear whether multiple camarote types exist or only one camarote per event.
 - Unknown: full DB schema beyond tables surfaced so far (pedidos, ingressos, `approve_free_order`) and full admin auth model.
 - Unverified whether check-in session counter should persist across page reloads (currently session-only).
-- Whether the admin panel should later adopt the new warm palette too, or stay as-is (currently intentionally unchanged).
+- Whether the admin panel should later adopt the warm palette too, or stay as-is (currently intentionally unchanged).
+- Whether the deeper palette progression (coral sections, marrom text) should extend to other surfaces (e.g. purchase modal) beyond what's already done.
