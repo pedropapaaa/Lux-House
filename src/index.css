@@ -1376,7 +1376,7 @@ button, a { touch-action: manipulation; }
 }
 
 .landing-carnaval .carnival-hero__emblem {
-  min-height: min(62vw, 560px);
+  min-height: 0;
 }
 
 .landing-carnaval .carnival-hero__emblem-burst {
