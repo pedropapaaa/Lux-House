@@ -24,21 +24,21 @@ const AttractionsSection = memo(function AttractionsSection() {
     genre: s.description || '',
     description: s.description || '',
     image: event?.photos?.[i % (event.photos.length || 1)] || `/images/files_10828746-2026-07-03T03-41-0${i % 3 + 4}13Z-image.png`,
-    accent: ['#f472b6', '#ec4899', '#a855f7'][i % 3],
+    accent: ['#e96b32', '#f4a62a', '#d98b1f'][i % 3],
     badge: s.time_label === '00h00' ? 'DESTAQUE' : null,
   }));
 
   return (
-    <section id="atracoes" className="py-16 sm:py-24 sm:py-32 lg:py-40 px-4 sm:px-6 relative bg-dark-900 grain-overlay">
+    <section id="atracoes" className="py-16 sm:py-24 sm:py-32 lg:py-40 px-4 sm:px-6 relative bg-[#fff8ee] grain-overlay">
       {!isMobile && (
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 left-0 w-[400px] h-[400px] rounded-full bg-magenta-500/6 blur-[180px]" />
-          <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] rounded-full bg-purple-500/6 blur-[200px]" />
+          <div className="absolute top-1/4 left-0 w-[400px] h-[400px] rounded-full bg-orange-500/6 blur-[180px]" />
+          <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] rounded-full bg-amber-500/6 blur-[200px]" />
         </div>
       )}
 
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-magenta-500/30 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-purple-500/30 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500/30 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
 
       <div className="lux-container relative">
         {/* Header */}
@@ -49,26 +49,26 @@ const AttractionsSection = memo(function AttractionsSection() {
           className="text-center mb-10 sm:mb-16 lg:mb-20"
         >
           <div className="flex items-center justify-center gap-4 mb-5">
-            <Zap size={16} className="text-magenta-400" style={{ filter: isMobile ? 'none' : 'drop-shadow(0 0 8px #ec4899)' }} />
-            <span className="text-[10px] tracking-[0.5em] text-magenta-400/80 uppercase font-medium">Programação</span>
-            <Zap size={16} className="text-purple-400" style={{ filter: isMobile ? 'none' : 'drop-shadow(0 0 8px #f472b6)' }} />
+            <Zap size={16} className="text-orange-700" style={{ filter: isMobile ? 'none' : 'drop-shadow(0 0 8px #e86f32)' }} />
+            <span className="text-[10px] tracking-[0.5em] text-orange-700/80 uppercase font-medium">Programação</span>
+            <Zap size={16} className="text-amber-700" style={{ filter: isMobile ? 'none' : 'drop-shadow(0 0 8px #e5ae2f)' }} />
           </div>
           <h2
-            className="text-3xl sm:text-4xl sm:text-5xl lg:text-7xl font-display font-bold uppercase tracking-tight mb-3 sm:mb-4"
+            className="text-3xl sm:text-4xl sm:text-5xl lg:text-7xl font-display font-bold uppercase tracking-tight mb-3 sm:mb-4 text-orange-950"
             style={{
-              background: 'linear-gradient(135deg, #f472b6 0%, #ec4899 40%, #a855f7 100%)',
+              background: 'linear-gradient(135deg, #d85b24 0%, #ee8f28 48%, #d6a326 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}
           >
             ATRAÇÕES
           </h2>
-          <div className="flex items-center justify-center gap-2 sm:gap-3 text-ivory/40 text-xs sm:text-sm sm:text-base">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 text-neutral-600 text-xs sm:text-sm sm:text-base">
             <>
               {weekday && <span>{weekday}</span>}
-              {weekday && <div className="w-1.5 h-1.5 rounded-full bg-magenta-500/60" />}
-              {day && monthName && <span className="text-magenta-400 font-bold">{day} de {monthName}</span>}
-              {day && monthName && <div className="w-1.5 h-1.5 rounded-full bg-magenta-500/60" />}
+              {weekday && <div className="w-1.5 h-1.5 rounded-full bg-orange-500/60" />}
+              {day && monthName && <span className="text-orange-700 font-bold">{day} de {monthName}</span>}
+              {day && monthName && <div className="w-1.5 h-1.5 rounded-full bg-orange-500/60" />}
               {event?.location && <span>{event.location}</span>}
             </>
           </div>
@@ -85,16 +85,16 @@ const AttractionsSection = memo(function AttractionsSection() {
               <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-2 h-2 rounded-full bg-red-500" />
               <span className="text-red-400 text-xs font-bold uppercase tracking-widest">Evento acontecendo agora</span>
             </div>
-            {event.live_info.current_attraction && <div className="text-ivory/90 text-sm font-semibold">{event.live_info.current_attraction}</div>}
-            {event.live_info.next_attraction && <div className="text-ivory/40 text-xs mt-1">Próxima atração: {event.live_info.next_attraction}</div>}
-            {event.live_info.notices && <div className="text-ivory/50 text-xs mt-2">{event.live_info.notices}</div>}
+            {event.live_info.current_attraction && <div className="text-neutral-900 text-sm font-semibold">{event.live_info.current_attraction}</div>}
+            {event.live_info.next_attraction && <div className="text-neutral-600 text-xs mt-1">Próxima atração: {event.live_info.next_attraction}</div>}
+            {event.live_info.notices && <div className="text-neutral-600 text-xs mt-2">{event.live_info.notices}</div>}
           </motion.div>
         )}
 
         {/* Cards or coming soon state */}
         {isLoading ? (
           <div className="flex justify-center py-20">
-            <div className="w-8 h-8 rounded-full border-2 border-magenta-500/30 border-t-magenta-400 animate-spin" />
+            <div className="w-8 h-8 rounded-full border-2 border-orange-500/30 border-t-orange-500 animate-spin" />
           </div>
         ) : cards.length === 0 ? (
           <motion.div
@@ -102,8 +102,8 @@ const AttractionsSection = memo(function AttractionsSection() {
             animate={{ opacity: 1 }}
             className="text-center py-20"
           >
-            <Radio size={40} className="text-ivory/15 mx-auto mb-4" />
-            <p className="text-ivory/30 text-sm">
+            <Radio size={40} className="text-neutral-400 mx-auto mb-4" />
+            <p className="text-neutral-500 text-sm">
               {isEnded ? 'Este evento já aconteceu.' : 'Programação a ser divulgada.'}
             </p>
           </motion.div>
@@ -212,11 +212,11 @@ const AttractionsSection = memo(function AttractionsSection() {
                       </div>
                     </div>
 
-                    <h3 className="text-lg sm:text-2xl font-display font-bold text-ivory mb-2 sm:mb-3 group-hover:text-magenta-400 transition-colors duration-300">
+                    <h3 className="text-lg sm:text-2xl font-display font-bold text-neutral-900 mb-2 sm:mb-3 group-hover:text-orange-700 transition-colors duration-300">
                       {a.artist}
                     </h3>
 
-                    {a.description && <p className="text-ivory/40 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">{a.description}</p>}
+                    {a.description && <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">{a.description}</p>}
 
                     <div className="flex items-center gap-3">
                       <div
@@ -242,11 +242,11 @@ const AttractionsSection = memo(function AttractionsSection() {
             animate={{ opacity: 1 }}
             className="mt-12 max-w-2xl mx-auto p-6 rounded-2xl bg-white/5 border border-white/10 text-center"
           >
-            {event.ended_info.final_message && <p className="text-ivory/70 text-sm mb-4">{event.ended_info.final_message}</p>}
+            {event.ended_info.final_message && <p className="text-neutral-700 text-sm mb-4">{event.ended_info.final_message}</p>}
             {event.ended_info.next_event_name && (
-              <div className="text-ivory/50 text-sm">
-                Próximo evento: <span className="text-magenta-400 font-semibold">{event.ended_info.next_event_name}</span>
-                {event.ended_info.next_event_date && <span className="text-ivory/40"> — {event.ended_info.next_event_date}</span>}
+              <div className="text-neutral-600 text-sm">
+                Próximo evento: <span className="text-orange-700 font-semibold">{event.ended_info.next_event_name}</span>
+                {event.ended_info.next_event_date && <span className="text-neutral-600"> — {event.ended_info.next_event_date}</span>}
               </div>
             )}
           </motion.div>

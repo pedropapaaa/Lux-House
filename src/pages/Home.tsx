@@ -14,7 +14,7 @@ export default function Home() {
   const closeModal = useCallback(() => setModalOpen(false), []);
 
   return (
-    <div className="landing-monochrome min-h-screen bg-white text-neutral-950">
+    <div className="landing-carnaval min-h-screen bg-white text-neutral-950">
       <Navbar onBuyClick={openModal} />
       <HeroSection onBuyClick={openModal} />
       <AboutSection />

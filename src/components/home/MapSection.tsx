@@ -22,7 +22,7 @@ const MapSection = memo(function MapSection() {
   const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.92044944303!2d-46.963326200000004!3d-23.0266929!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cf2d40e0f25a5b%3A0x2f788dcc83ff167b!2sRod.%20Edenor%20Jo%C3%A3o%20Tasca%2C%20980%2C%20Vinhedo%20-%20SP%2C%2013280-000!5e0!3m2!1spt-BR!2sbr!4v1783061992069!5m2!1spt-BR!2sbr';
 
   return (
-    <section id="local" className="relative py-20 sm:py-32 lg:py-40 px-4 sm:px-6 overflow-hidden bg-black bw-grain">
+    <section id="local" className="relative py-20 sm:py-32 lg:py-40 px-4 sm:px-6 overflow-hidden bg-[#fff8ee] bw-grain">
       <div className="absolute inset-0 bw-grid-lines opacity-30 pointer-events-none" />
 
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -69,7 +69,7 @@ const MapSection = memo(function MapSection() {
                 title="Local do evento"
                 src={mapSrc}
                 className="absolute inset-0 block w-full h-full border-0"
-                style={{ filter: 'grayscale(1) invert(0.9) contrast(0.9)' }}
+                style={{ filter: 'grayscale(0.15) saturate(0.82) contrast(0.95)' }}
                 allowFullScreen
                 loading="lazy"
               />

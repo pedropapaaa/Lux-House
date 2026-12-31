@@ -849,3 +849,213 @@ button, a { touch-action: manipulation; }
   .cd-glow, .cd-shine, .cd-live, .shimmer::after { animation: none !important; }
 }
 
+.landing-carnaval {
+  --carnaval-orange: #e86f32;
+  --carnaval-orange-dark: #9d3f1d;
+  --carnaval-yellow: #e5ae2f;
+  --carnaval-cream: #fff8ee;
+  --carnaval-ink: #3a2117;
+  background: #fffdf9;
+}
+
+.landing-carnaval #home {
+  background-color: var(--carnaval-cream) !important;
+}
+
+.landing-carnaval #home h1,
+.landing-carnaval #home h2,
+.landing-carnaval #home h3 {
+  color: var(--carnaval-ink);
+}
+
+.landing-carnaval #home > .bg-gradient-to-r {
+  background-image: linear-gradient(to right, rgba(255, 248, 238, 0.96), rgba(255, 248, 238, 0.68), rgba(255, 248, 238, 0.08)) !important;
+}
+
+.landing-carnaval #home > .bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, rgba(255, 248, 238, 0.3), transparent, rgba(255, 253, 248, 0.88)) !important;
+}
+
+.landing-carnaval #home .bg-neutral-950 {
+  background-color: var(--carnaval-orange) !important;
+}
+
+.landing-carnaval #home .bg-neutral-950:hover {
+  background-color: var(--carnaval-orange-dark) !important;
+}
+
+.landing-carnaval #home .border-neutral-950\/25,
+.landing-carnaval #home .border-neutral-950\/20 {
+  border-color: rgba(157, 63, 29, 0.24) !important;
+}
+
+.landing-carnaval #home .text-neutral-950 .h-1\.5,
+.landing-carnaval #home .bg-neutral-950 .h-1\.5 {
+  background-color: var(--carnaval-orange) !important;
+}
+
+.landing-carnaval #home .cd-box {
+  background: linear-gradient(135deg, #f5a253, #e86f32) !important;
+  border-color: #e86f32 !important;
+  box-shadow: 0 8px 18px rgba(232, 111, 50, 0.18), inset 0 1px 0 rgba(255,255,255,0.34) !important;
+}
+
+.landing-carnaval #home .cd-digit {
+  color: #fffdf9 !important;
+  text-shadow: none !important;
+}
+
+.landing-carnaval #home .cd-label,
+.landing-carnaval #home .cd-title {
+  color: #8a5b42 !important;
+}
+
+.landing-carnaval #sobre,
+.landing-carnaval #avisos,
+.landing-carnaval #faq {
+  background-color: #fffdf9 !important;
+}
+
+.landing-carnaval #sobre .border-neutral-200,
+.landing-carnaval #avisos .border-neutral-300,
+.landing-carnaval #faq .border-neutral-200 {
+  border-color: #f0dccb !important;
+}
+
+.landing-carnaval #sobre .bg-\[\#ededeb\],
+.landing-carnaval #avisos .bg-\[\#f5f5f3\] {
+  background-color: #fff3e6 !important;
+}
+
+.landing-carnaval #avisos {
+  background-color: #fff8ee !important;
+}
+
+.landing-carnaval #avisos .bg-neutral-950 {
+  background-color: var(--carnaval-orange-dark) !important;
+}
+
+.landing-carnaval #faq .border-neutral-950 {
+  border-color: var(--carnaval-orange) !important;
+}
+
+.landing-carnaval #faq button:focus-visible {
+  outline-color: var(--carnaval-orange) !important;
+}
+
+.landing-carnaval #atracoes {
+  background: #fff8ee !important;
+  color: var(--carnaval-ink) !important;
+}
+
+.landing-carnaval #atracoes .text-ivory\/15,
+.landing-carnaval #atracoes .text-ivory\/30,
+.landing-carnaval #atracoes .text-ivory\/40,
+.landing-carnaval #atracoes .text-ivory\/50,
+.landing-carnaval #atracoes .text-ivory\/70,
+.landing-carnaval #atracoes .text-ivory\/90 {
+  color: #806452 !important;
+}
+
+.landing-carnaval #atracoes .text-magenta-400,
+.landing-carnaval #atracoes .text-purple-400 {
+  color: var(--carnaval-orange-dark) !important;
+}
+
+.landing-carnaval #atracoes .bg-magenta-500\/6,
+.landing-carnaval #atracoes .bg-purple-500\/6 {
+  background-color: rgba(232, 111, 50, 0.08) !important;
+}
+
+.landing-carnaval #atracoes .group > .relative {
+  background: #fffdf9 !important;
+  border-color: #f0c9aa !important;
+  box-shadow: 0 18px 46px rgba(139, 73, 35, 0.1) !important;
+}
+
+.landing-carnaval #atracoes .group > .relative .bg-gradient-to-t {
+  background-image: linear-gradient(to top, rgba(58, 33, 23, 0.74), rgba(58, 33, 23, 0.2), transparent) !important;
+}
+
+.landing-carnaval #atracoes .group > .relative h3 {
+  color: var(--carnaval-ink) !important;
+}
+
+.landing-carnaval #atracoes .group > .relative p {
+  color: #806452 !important;
+}
+
+.landing-carnaval #atracoes .group > .relative .rounded-xl {
+  background: #fff2e4 !important;
+}
+
+.landing-carnaval #atracoes .bg-gradient-to-r {
+  background-image: linear-gradient(to right, transparent, rgba(232, 111, 50, 0.35), transparent) !important;
+}
+
+.landing-carnaval #local {
+  background: #fff8ee !important;
+  color: var(--carnaval-ink) !important;
+}
+
+.landing-carnaval #local .bw-grid-lines {
+  background-image: linear-gradient(rgba(232,111,50,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(232,111,50,0.08) 1px, transparent 1px) !important;
+}
+
+.landing-carnaval #local .text-white,
+.landing-carnaval #local .text-white\/80,
+.landing-carnaval #local .text-white\/60,
+.landing-carnaval #local .text-white\/50,
+.landing-carnaval #local .text-white\/40 {
+  color: var(--carnaval-ink) !important;
+}
+
+.landing-carnaval #local .bg-white\/5,
+.landing-carnaval #local .bg-white\/8 {
+  background-color: rgba(255, 255, 255, 0.76) !important;
+}
+
+.landing-carnaval #local .border-white\/12,
+.landing-carnaval #local .border-white\/15,
+.landing-carnaval #local .border-white\/20,
+.landing-carnaval #local .border-white\/25 {
+  border-color: #efcdb3 !important;
+}
+
+.landing-carnaval #local iframe {
+  filter: grayscale(0.15) saturate(0.82) contrast(0.95) !important;
+}
+
+.landing-carnaval footer {
+  background: #fffdf9 !important;
+}
+
+.landing-carnaval ::selection {
+  background: rgba(232, 111, 50, 0.24);
+  color: var(--carnaval-ink);
+}
+
+.landing-carnaval ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e86f32, #e5ae2f) !important;
+}
+
+.landing-carnaval * {
+  scrollbar-color: #e86f32 #fff3e6;
+}
+
+.landing-carnaval [role="dialog"] .bg-neutral-950 {
+  background-color: var(--carnaval-orange) !important;
+}
+
+.landing-carnaval [role="dialog"] .border-neutral-950 {
+  border-color: var(--carnaval-orange) !important;
+}
+
+.landing-carnaval [role="dialog"] .bg-neutral-950:hover {
+  background-color: var(--carnaval-orange-dark) !important;
+}
+
+.landing-carnaval [role="dialog"] .bg-neutral-950.text-white {
+  color: #fff !important;
+}
+

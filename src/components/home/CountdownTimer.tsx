@@ -106,7 +106,7 @@ export default function CountdownTimer({ eventDate, eventTime }: CountdownTimerP
     return (
       <div className="flex justify-center gap-2 sm:gap-3">
         {units.map((u) => (
-          <div key={u.label} className="w-16 h-16 sm:w-20 sm:h-20 bg-dark-900/50 rounded-xl animate-pulse" />
+          <div key={u.label} className="w-16 h-16 sm:w-20 sm:h-20 bg-orange-100 rounded-xl animate-pulse" />
         ))}
       </div>
     );
