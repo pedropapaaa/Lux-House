@@ -1,8 +1,7 @@
-import { Calendar, Clock, MapPin, ShieldCheck, Ticket } from 'lucide-react';
+import { Calendar, Clock, MapPin, ShieldCheck, Ticket, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { usePublicEvent } from '../../hooks/usePublicEvent';
 import { useSettings } from '../../hooks/useSettings';
-import { useIsMobile } from '../../hooks/useIsMobile';
 import CountdownTimer from './CountdownTimer';
 
 interface HeroSectionProps { onBuyClick: () => void; }
@@ -14,62 +13,110 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
   const { data: event } = usePublicEvent();
   const { data: settings } = useSettings();
   const salesEnabled = settings?.sales_enabled ?? true;
-  const isCompact = useIsMobile();
   const eventDate = event?.event_date ? new Date(`${event.event_date}T00:00:00`) : null;
   const canBuy = Boolean(event && salesEnabled && event.status !== 'coming_soon' && event.status !== 'ended');
   const dateLabel = eventDate ? `${WEEKDAYS[eventDate.getDay()]}, ${eventDate.getDate()} de ${MONTHS[eventDate.getMonth()]}` : 'Sábado, 06 de fevereiro';
   const timeLabel = event?.event_time || 'A partir das 21h';
-  const location = event?.location || 'Av. Celestino José dos Santos, 25, Vinhedo–SP';
+  const location = event?.location || 'Vinhedo – SP';
   const buyLabel = canBuy ? 'Comprar ingresso' : event?.status === 'ended' ? 'Evento encerrado' : 'Vendas em breve';
   const countdownDate = event?.event_date ?? '2027-02-06';
   const countdownTime = event?.event_time ?? '21h00';
 
   return (
-    <section id="home" className="relative min-h-[640px] overflow-hidden bg-[#fff8ee] text-neutral-950 sm:min-h-[820px] lg:min-h-[900px]">
-      <img
-        src="/images/hero-carnaval.webp"
-        alt="Lux Carnaval"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-40"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#fff8ee]/95 via-[#fff8ee]/62 to-[#fff8ee]/10" />
-      {!isCompact && (
-        <div className="absolute inset-0 bg-gradient-to-b from-[#fff8ee]/28 via-transparent to-[#fff8ee]/86" />
-      )}
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#fffdf8] to-transparent" />
+    <section id="home" className="carnival-hero relative min-h-[760px] overflow-hidden text-[#190d24] sm:min-h-[900px]">
+      <div className="carnival-hero__noise absolute inset-0" aria-hidden="true" />
+      <div className="absolute -left-28 top-24 h-72 w-72 rounded-full bg-[#8d0caf]/50 blur-3xl" aria-hidden="true" />
+      <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#ff4f2d]/40 blur-3xl" aria-hidden="true" />
 
-      <motion.img
-        src="/images/carnaval-retrato.webp"
-        alt="Passista do Lux Carnaval"
-        initial={isCompact ? false : { opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="pointer-events-none absolute bottom-0 right-[-14%] z-20 hidden h-[86%] w-auto max-w-none object-contain object-bottom opacity-60 sm:right-[1%] sm:block sm:h-[78%] sm:opacity-100 lg:right-[10%] lg:h-[92%]"
-      />
+      <div className="relative z-10 mx-auto grid min-h-[760px] max-w-[1440px] items-center gap-10 px-5 pb-12 pt-32 sm:min-h-[900px] sm:px-10 sm:pb-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 lg:px-16 lg:pt-28">
+        <motion.div
+          initial={{ opacity: 0, x: -22 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7 }}
+          className="order-2 lg:order-1"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#190d24]/25 bg-[#190d24] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#ffe874] shadow-[0_8px_24px_rgba(25,13,36,0.18)]">
+            <span className="h-2 w-2 rounded-full bg-[#ff542b] shadow-[0_0_12px_#ff542b]" />
+            Lux House apresenta
+          </div>
 
-      <div className="relative z-30 mx-auto flex min-h-[640px] max-w-[1440px] flex-col justify-end px-5 pb-10 pt-28 sm:min-h-[820px] sm:px-10 sm:pb-16 lg:min-h-[900px] lg:px-16 lg:pb-20">
-        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-24">
-          <motion.div initial={isCompact ? false : { opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} className="max-w-[610px]">
-            <span className="inline-flex items-center gap-2 border border-neutral-950/25 bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em]"><span className="h-1.5 w-1.5 rounded-full bg-orange-500" />{canBuy ? 'Ingressos à venda' : 'Vendas em breve'}</span>
-            <h1 className="mt-5 max-w-[10ch] font-display text-6xl font-black uppercase leading-[0.84] tracking-[-0.06em] sm:text-8xl lg:text-[8.5rem]">Lux Carnaval</h1>
-            <div className="mt-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-700"><span className="h-px w-12 bg-neutral-950" />Lux House apresenta</div>
-            <p className="mt-6 max-w-lg text-sm leading-6 text-neutral-800 sm:text-base">Prepare-se para viver o maior Carnaval da Lux House. Uma noite marcada por muita música, energia, cor e experiências inesquecíveis.</p>
-            <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-3">
-              {[{ Icon: Calendar, label: dateLabel }, { Icon: Clock, label: timeLabel }, { Icon: MapPin, label: location }].map(({ Icon, label }) => <div key={label} className="flex items-center gap-3 border-t border-neutral-950/20 pt-3 text-sm font-medium"><Icon size={17} />{label}</div>)}
-            </div>
-          </motion.div>
+          <img
+            src="/images/carnavou.jpg_(1)_(1).png"
+            alt="Lux House Carnaval"
+            width={816}
+            height={400}
+            className="mt-7 w-full max-w-[610px] object-contain object-left drop-shadow-[8px_12px_0_rgba(25,13,36,0.92)]"
+          />
 
-          <motion.div initial={isCompact ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="relative z-40 border border-neutral-950/20 bg-white/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.16)] sm:backdrop-blur-md sm:p-6">
-            <div className="flex items-start justify-between"><div><p className="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Ingresso</p><p className="mt-2 font-display text-2xl font-bold uppercase">Pista</p></div><Ticket size={22} /></div>
-            <p className="mt-3 text-sm leading-6 text-neutral-600">Garanta o seu antes que o lote acabe.</p>
-            {event?.status !== 'ended' && <div className="mt-5 border-t border-neutral-200 pt-5"><CountdownTimer eventDate={countdownDate} eventTime={countdownTime} /></div>}
-            <button onClick={canBuy ? onBuyClick : undefined} disabled={!canBuy} className="mt-5 flex h-14 w-full items-center justify-center gap-2 bg-orange-500 text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-400"><Ticket size={17} />{buyLabel}</button>
-            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-neutral-500"><ShieldCheck size={14} />Pagamento seguro via Pix</p>
-          </motion.div>
-        </div>
+          <div className="mt-7 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-[0.16em]">
+            <span className="rounded-full bg-[#ffef57] px-3 py-2">30 jan</span>
+            <span className="rounded-full bg-[#8d0caf] px-3 py-2 text-white">20 horas</span>
+            <span className="rounded-full bg-[#ff542b] px-3 py-2 text-white">Villa Rosa</span>
+          </div>
+
+          <p className="mt-6 max-w-xl text-base font-semibold leading-7 text-[#2b1634] sm:text-lg">
+            Uma noite de música, cor e folia para abrir o ano do jeito Lux House.
+          </p>
+
+          <div className="mt-7 grid max-w-xl gap-3 sm:grid-cols-3">
+            {[{ Icon: Calendar, label: dateLabel }, { Icon: Clock, label: timeLabel }, { Icon: MapPin, label: location }].map(({ Icon, label }) => (
+              <div key={label} className="flex items-center gap-2 rounded-2xl border border-[#190d24]/15 bg-[#fff5a9]/70 px-3 py-3 text-xs font-bold leading-4 text-[#2b1634] backdrop-blur-sm">
+                <Icon size={16} className="shrink-0 text-[#8d0caf]" />
+                {label}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <button
+              onClick={canBuy ? onBuyClick : undefined}
+              disabled={!canBuy}
+              className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#190d24] px-7 text-sm font-black uppercase tracking-[0.1em] text-[#ffe874] shadow-[0_12px_30px_rgba(25,13,36,0.3)] transition duration-200 hover:-translate-y-1 hover:bg-[#321047] disabled:cursor-not-allowed disabled:bg-[#5a5260] disabled:text-white/70"
+            >
+              <Ticket size={18} /> {buyLabel}
+            </button>
+            <span className="flex items-center gap-2 text-xs font-semibold text-[#3b2341]"><ShieldCheck size={15} /> Pix seguro e confirmação rápida</span>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="relative order-1 mx-auto w-full max-w-[570px] lg:order-2"
+        >
+          <div className="absolute -right-3 -top-4 z-20 flex h-16 w-16 rotate-12 items-center justify-center rounded-full bg-[#ffef57] text-[#190d24] shadow-[0_10px_22px_rgba(25,13,36,0.25)] sm:-right-5 sm:-top-5 sm:h-20 sm:w-20">
+            <Zap size={28} fill="currentColor" />
+          </div>
+          <div className="overflow-hidden rounded-[28px] border-[5px] border-[#190d24] bg-[#ffdf18] shadow-[14px_18px_0_#190d24,0_30px_70px_rgba(25,13,36,0.3)]">
+            <img
+              src="/images/image.png"
+              alt="Cartaz oficial Lux House Carnaval"
+              width={1536}
+              height={2048}
+              className="block h-auto w-full"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
+          <div className="absolute -bottom-5 -left-5 rounded-full bg-[#8d0caf] px-5 py-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#ffe874] shadow-[8px_10px_0_#190d24] sm:-bottom-6 sm:-left-7">
+            Ingressos disponíveis
+          </div>
+        </motion.div>
       </div>
+
+      <div className="absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#3f214d] lg:flex">
+        <span className="h-px w-12 bg-[#3f214d]/40" />
+        <span>Prepare a fantasia</span>
+        <span className="h-px w-12 bg-[#3f214d]/40" />
+      </div>
+
+      {event?.status !== 'ended' && (
+        <div className="absolute right-5 top-24 z-20 hidden rounded-2xl border border-[#190d24]/15 bg-[#fff5a9]/80 p-3 shadow-lg backdrop-blur-md lg:block">
+          <CountdownTimer eventDate={countdownDate} eventTime={countdownTime} />
+        </div>
+      )}
     </section>
   );
 }
