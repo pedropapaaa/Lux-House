@@ -850,11 +850,11 @@ button, a { touch-action: manipulation; }
 }
 
 .landing-carnaval {
-  --carnaval-orange: #e86f32;
-  --carnaval-orange-dark: #9d3f1d;
-  --carnaval-yellow: #e5ae2f;
-  --carnaval-cream: #fff8ee;
-  --carnaval-ink: #3a2117;
+  --carnaval-orange: #f07c3d;
+  --carnaval-orange-dark: #a94422;
+  --carnaval-yellow: #f2c94c;
+  --carnaval-cream: #fff4df;
+  --carnaval-ink: #542617;
   background: #fffdf9;
 }
 
@@ -1057,5 +1057,89 @@ button, a { touch-action: manipulation; }
 
 .landing-carnaval [role="dialog"] .bg-neutral-950.text-white {
   color: #fff !important;
+}
+
+.landing-carnaval #home {
+  background: linear-gradient(135deg, #fff9ed 0%, #ffe8b1 58%, #ffc36e 100%) !important;
+}
+
+.landing-carnaval #home > .bg-gradient-to-r {
+  background-image: linear-gradient(to right, rgba(255, 249, 237, 0.98), rgba(255, 244, 223, 0.76), rgba(255, 194, 108, 0.18)) !important;
+}
+
+.landing-carnaval #home > .bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, rgba(255, 249, 237, 0.24), transparent 56%, rgba(255, 253, 248, 0.9)) !important;
+}
+
+.landing-carnaval #home .cd-box {
+  background: linear-gradient(135deg, #f07c3d, #f2c94c) !important;
+  border-color: #f07c3d !important;
+  box-shadow: 0 8px 20px rgba(240, 124, 61, 0.2), inset 0 1px 0 rgba(255,255,255,0.36) !important;
+}
+
+.landing-carnaval #sobre {
+  background: #fffdf8 !important;
+}
+
+.landing-carnaval #sobre .text-neutral-300 {
+  color: #f1d998 !important;
+}
+
+.landing-carnaval #sobre .border-orange-200 {
+  border-color: #f2d39d !important;
+}
+
+.landing-carnaval #sobre .border-orange-200:nth-child(2n) {
+  background: #fff0bf !important;
+}
+
+.landing-carnaval #sobre svg {
+  color: var(--carnaval-orange-dark);
+}
+
+.landing-carnaval #avisos {
+  background: linear-gradient(180deg, #fff4df 0%, #fff9ef 100%) !important;
+}
+
+.landing-carnaval #avisos .bg-orange-500 {
+  background: linear-gradient(135deg, #f07c3d, #f3a044) !important;
+  border-color: #e76b32 !important;
+}
+
+.landing-carnaval #avisos .bg-orange-500 p {
+  color: #fffdf8 !important;
+}
+
+.landing-carnaval #faq {
+  background: #fffdf9 !important;
+}
+
+.landing-carnaval #faq button:hover {
+  background: #fff6df;
+}
+
+.landing-carnaval footer > section {
+  background: linear-gradient(135deg, #f17e3f 0%, #f5a44e 62%, #f4c955 100%) !important;
+  border-color: #efc073 !important;
+}
+
+.landing-carnaval footer > section .text-neutral-500,
+.landing-carnaval footer > section .text-neutral-700 {
+  color: #68321f !important;
+}
+
+.landing-carnaval footer > section a {
+  background: #542617 !important;
+  color: #fff9ed !important;
+}
+
+.landing-carnaval footer > section a:hover {
+  background: #7b351e !important;
+}
+
+.landing-carnaval footer > div .text-neutral-500,
+.landing-carnaval footer > div .text-neutral-600,
+.landing-carnaval footer > div .text-neutral-700 {
+  color: #80533d !important;
 }
 
