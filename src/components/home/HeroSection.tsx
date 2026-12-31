@@ -32,7 +32,7 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
       <div className="carnival-hero__dot carnival-hero__dot--one" aria-hidden="true" />
       <div className="carnival-hero__dot carnival-hero__dot--two" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto grid min-h-0 max-w-[1440px] items-center gap-6 px-4 pb-8 pt-20 sm:min-h-[900px] sm:gap-10 sm:px-10 sm:pb-16 sm:pt-32 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-16 lg:pt-28">
+      <div className="relative z-10 mx-auto grid min-h-0 max-w-[1440px] items-center gap-6 px-4 pb-8 pt-20 sm:min-h-[760px] sm:gap-8 sm:px-10 sm:pb-10 sm:pt-20 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:px-16 lg:pt-20">
         <motion.div
           initial={{ opacity: 0, x: -22 }}
           animate={{ opacity: 1, x: 0 }}
