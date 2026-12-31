@@ -6,7 +6,7 @@ const faqs = [
   ['O Pix é o único meio de pagamento aceito?', 'Sim. Para garantir agilidade e confirmação instantânea, trabalhamos exclusivamente com pagamento via Pix através do Mercado Pago.'],
   ['Qual é o prazo para pagamento?', 'Após a geração do QR Code Pix, você tem 30 minutos para realizar o pagamento. Depois disso, o pedido é cancelado automaticamente.'],
   ['Posso transferir meu ingresso?', 'Os ingressos são nominais e vinculados ao CPF informado na compra. Em caso de dúvidas, entre em contato com nossa equipe.'],
-  ['O evento tem classificação etária?', 'A Lux House é um evento para maiores de 15 anos. Documento oficial com foto será exigido na entrada.'],
+  ['O evento tem classificação etária?', 'A Lux House é um evento para maiores de 18 anos. Documento oficial com foto será exigido na entrada.'],
   ['Quais são as diferenças entre os lotes?', 'Cada lote tem uma faixa de preço diferente para o mesmo evento. O primeiro lote é o mais econômico e tem quantidade limitada.'],
   ['Posso receber meu ingresso novamente?', 'Sim. Acesse a página do seu ingresso pelo link enviado ou entre em contato com nosso suporte para solicitar o reenvio.'],
 ];
