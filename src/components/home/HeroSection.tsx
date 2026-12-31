@@ -24,7 +24,7 @@ export default function HeroSection({ onBuyClick }: HeroSectionProps) {
   const dateBadge = eventDate ? `${String(eventDate.getDate()).padStart(2, '0')}/${String(eventDate.getMonth() + 1).padStart(2, '0')}` : 'Em breve';
 
   return (
-    <section id="home" className="carnival-hero relative min-h-0 overflow-hidden text-[#190d24] sm:min-h-[900px]">
+    <section id="home" className="relative min-h-[650px] overflow-hidden bg-[#fff8ee] text-neutral-950 sm:min-h-[700px] lg:min-h-[760px]">
       <div className="carnival-hero__noise absolute inset-0" aria-hidden="true" />
       <div className="carnival-hero__rays absolute inset-0" aria-hidden="true" />
       <div className="carnival-hero__spark carnival-hero__spark--one" aria-hidden="true"><Sparkles size={28} /></div>
