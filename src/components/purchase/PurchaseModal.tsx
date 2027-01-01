@@ -49,7 +49,11 @@ function isFree(price: number): boolean {
   return price <= 0;
 }
 
-const SERVICE_FEE = 4.5;
+const SERVICE_FEE_RATE = 0.11;
+
+function calcServiceFee(base: number): number {
+  return Math.round(base * SERVICE_FEE_RATE * 100) / 100;
+}
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
@@ -89,7 +93,7 @@ export default function PurchaseModal({ open, onClose }: PurchaseModalProps) {
   const basePrice = quantity === 2 ? 110 : quantity === 3 ? 159 : selectedLot?.price ?? 0;
   const finalPrice = selectedLot ? calcFinalPrice(basePrice, appliedCoupon) : 0;
   const free = selectedLot ? isFree(finalPrice) : false;
-  const serviceFee = free ? 0 : SERVICE_FEE;
+  const serviceFee = free ? 0 : calcServiceFee(basePrice);
   const totalAmount = finalPrice + serviceFee;
 
   const handleClose = () => {
@@ -261,7 +265,7 @@ export default function PurchaseModal({ open, onClose }: PurchaseModalProps) {
                     <span className={`block text-[10px] font-semibold ${quantity === option.n ? 'text-emerald-300' : 'text-emerald-700'}`}>{option.badge || '1 INGRESSO'}</span>
                     <span className="mt-2 block font-semibold">{option.label}</span>
                     <span className="mt-2 block text-lg font-bold">{option.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
-                    <span className="mt-1 block text-xs">{option.n} ingresso{option.n > 1 ? 's' : ''} + R$ 4,50 por pedido</span>
+                    <span className="mt-1 block text-xs">{option.n} ingresso{option.n > 1 ? 's' : ''}</span>
                   </button>
                 ))}
               </div>
@@ -498,7 +502,7 @@ export default function PurchaseModal({ open, onClose }: PurchaseModalProps) {
                           })}
                         </div>
                         <div className="mt-1 text-[10px] text-neutral-500">
-                          {finalPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} + {SERVICE_FEE.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} de taxa única
+                          {finalPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} + {serviceFee.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} de taxa de serviço
                         </div>
                       </>
                     )}
